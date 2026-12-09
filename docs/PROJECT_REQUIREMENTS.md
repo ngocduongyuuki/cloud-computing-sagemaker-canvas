@@ -54,15 +54,28 @@ Sản phẩm dự kiến theo đề:
 
 ## 5. Mốc thời gian (theo hệ thống)
 
-| Ngày | Mốc |
-|---|---|
-| 04/12/2026 | Bắt đầu thực hiện |
-| 11/12/2026 | Báo cáo tuần 1 |
-| 18/12/2026 | Báo cáo tuần 2 |
-| 25/12/2026 | Báo cáo tuần 3 |
-| 01/01/2027 | Báo cáo tuần 4 |
-| 04/01/2027 | Báo cáo phản biện |
-| 12/01/2027 | Báo cáo hội đồng |
+| Ngày giờ | Mốc | Loại |
+|---|---|---|
+| 04/12/2026, 15:00 | Bắt đầu thực hiện | Mốc thời gian |
+| **11/12/2026, 15:00** (thứ Sáu) | Báo cáo tuần 1 | Hạn nộp |
+| **18/12/2026, 15:00** (thứ Sáu) | Báo cáo tuần 2 | Hạn nộp |
+| **25/12/2026, 15:00** (thứ Sáu) | Báo cáo tuần 3 | Hạn nộp |
+| **01/01/2027, 15:00** (thứ Sáu) | Báo cáo tuần 4 | Hạn nộp |
+| 04/01/2027, 23:10 | Báo cáo phản biện | Mốc thời gian |
+| 12/01/2027, 23:10 | Báo cáo hội đồng | Mốc thời gian |
+
+Nguồn: dòng thời gian trên hệ thống quản lý đề tài (trạng thái "Chưa đến hạn"). Hệ thống hiện **chưa** có lịch phản biện/hội đồng cụ thể và chưa có "nội dung cần nộp" riêng; theo dõi để cập nhật.
+
+## 5b. Cách nộp báo cáo tuần trên hệ thống
+
+Báo cáo tuần nộp **trên hệ thống quản lý đề tài**, mỗi tuần một lần (có thể cập nhật lại). Form gồm:
+
+- Chọn **tuần** (1–4).
+- **Nội dung** (hỗ trợ Markdown).
+- **Tệp đính kèm** (tuỳ chọn).
+- Câu hỏi **bắt buộc**: *"Bạn có dùng LLM/AI code/AI agent hỗ trợ công việc tuần này không?"* (Có/Không). Trả lời trung thực và khớp với worklog/khai báo AI.
+
+Mẫu nội dung: [BAO_CAO_TUAN_TEMPLATE.md](BAO_CAO_TUAN_TEMPLATE.md).
 
 ## 6. Checklist nghiệm thu nội bộ (đề xuất, không phải rubric chính thức)
 

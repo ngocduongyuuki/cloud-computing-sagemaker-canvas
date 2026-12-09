@@ -20,7 +20,7 @@ Checkpoint của GVHD: sơ đồ v1 + danh sách dịch vụ kèm lý do; repo G
 | W1-02 | Ghi chú: AutoML, phân loại, Canvas/Studio/Domain, Quick vs Standard build, chỉ số | B | P0 | 2 | — | Note tiếng Việt, giải thích được bằng lời |
 | W1-03 | Ghi chú: S3, LabRole, tag, Cost Explorer theo tag, giới hạn Lab | A | P0 | 2 | — | Note + **kế hoạch tag** (`Project`, `Owner`) |
 | W1-04 | Chọn bài toán + dataset, kiểm tra giấy phép/PII, tách `train.csv`/`test.csv` | A+B | P0 | 3 | W1-02 | Mô tả dataset (nguồn, số dòng/cột, cột mục tiêu, tỷ lệ lớp); seed tách dữ liệu được ghi lại |
-| W1-05 | Sơ đồ kiến trúc v1 + bảng "dịch vụ nào, vì sao" | A | P0 | 2 | W1-02, W1-03 | Sơ đồ PNG/PDF (icon AWS) + bảng lý do |
+| W1-05 | Sơ đồ kiến trúc v1 + bảng "dịch vụ nào, vì sao" (chi tiết yêu cầu: [GIAO_VIEC_VAN_TUAN_1.md](GIAO_VIEC_VAN_TUAN_1.md)) | B | P0 | 2 | W1-02, W1-03 | Sơ đồ PNG/PDF (icon AWS) + bảng lý do |
 | W1-06 | Lab preflight: Start Lab, xác nhận Account/Region, thử mở SageMaker, ghi quyền + ngân sách | A+B | P0 | 3 | — | Ảnh có Account ID/Region/giờ; `BLOCKED` kèm ảnh lỗi nếu bị chặn |
 | W1-07 | Tạo S3 bucket (tag, chặn public, mã hoá) + upload dataset | A | P0 | 1,5 | W1-04, W1-06 | Ảnh bucket + tag; file trên S3 |
 | W1-08 | Tạo Domain + user profile theo hướng dẫn Learner Lab; mở Canvas; **log out** | B | P0 | 2 | W1-06 | Ảnh Domain/profile, Canvas mở được, đã log out |

@@ -8,7 +8,7 @@
 | GVHD | Huỳnh Xuân Phụng |
 | Nhóm trưởng | Dương Thị Như Ngọc — 24110038 |
 | Thành viên | Nguyễn Thị Thuý Vân — 24110065 |
-| Thời gian | 4 tuần, bắt đầu 04/12/2026, báo cáo hội đồng 12/01/2027 |
+| Thời gian | 4 tuần, bắt đầu 04/12/2026; hạn báo cáo tuần: 11/12, 18/12, 25/12, 01/01 (15:00); hội đồng 12/01/2027 |
 | Region | `us-east-1` (ưu tiên) hoặc `us-west-2` |
 | Số đề tài | _(điền theo danh sách đề tài; dùng để đặt tên thư mục nộp `P<Số>_24110038_24110065`)_ |
 | Tag bắt buộc | `Project = sagemaker-canvas-ml`, `Owner = <mã sinh viên>` |
@@ -60,6 +60,8 @@ flowchart LR
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Kế hoạch 4 tuần theo mốc báo cáo |
 | [docs/TASK_BREAKDOWN.md](docs/TASK_BREAKDOWN.md) | Danh sách task, phân công, test matrix |
 | [docs/WORKLOG_TEMPLATE.md](docs/WORKLOG_TEMPLATE.md) | Mẫu worklog hằng tuần (theo Phụ lục A của GVHD) |
+| [docs/GIAO_VIEC_VAN_TUAN_1.md](docs/GIAO_VIEC_VAN_TUAN_1.md) | Yêu cầu chi tiết giao cho Vân trong tuần 1 (sơ đồ, bảng dịch vụ...) |
+| [docs/BAO_CAO_TUAN_TEMPLATE.md](docs/BAO_CAO_TUAN_TEMPLATE.md) | Mẫu nội dung báo cáo tuần nộp trên hệ thống |
 | [docs/AI_USAGE_DECLARATION.md](docs/AI_USAGE_DECLARATION.md) | Khai báo dùng AI (theo Phụ lục B của GVHD) |
 | [docs/KIEN_THUC_NEN.md](docs/KIEN_THUC_NEN.md) | Giải thích khái niệm để chuẩn bị vấn đáp |
 

@@ -1,0 +1,49 @@
+# Mẫu nội dung báo cáo tuần (nộp trên hệ thống quản lý đề tài)
+
+Hệ thống cho nhập nội dung bằng **Markdown** và đính kèm tệp (tuỳ chọn). Mỗi tuần nộp một lần, hạn **15:00 thứ Sáu** (xem [ROADMAP.md](ROADMAP.md)). Chỉ ghi **việc đã làm thật** và số liệu thật; chưa làm thì ghi rõ chưa làm hoặc BLOCKED.
+
+Nội dung dán vào ô "Nội dung":
+
+```markdown
+## Báo cáo tuần <số>
+
+**Nhóm:** <tên đề tài>  
+**Repo:** <link GitHub>
+
+### Vai trò và số giờ thực tế
+| Sinh viên | Vai trò | Giờ thực tế tuần này |
+|---|---|---:|
+| Dương Thị Như Ngọc (24110038) | <vai trò> | <giờ> |
+| Nguyễn Thị Thuý Vân (24110065) | <vai trò> | <giờ> |
+
+### Đã hoàn thành (đối chiếu checkpoint của GVHD)
+- <việc 1: kèm Task ID, minh chứng, commit>
+- <việc 2>
+
+### Chưa hoàn thành / BLOCKED
+- <việc, lý do đã xác minh, đã hỏi ai>
+
+### Vấn đề gặp và cách xử lý
+- <lỗi thật + cách sửa>
+
+### Kế hoạch tuần sau
+- <task ID>
+
+### Minh chứng
+- Worklog: <link file trong repo>
+- Ảnh/Evidence: <thư mục evidence/ trong repo hoặc tệp đính kèm> (ảnh đính kèm cho GVHD là bản gốc, không cắt/sửa)
+
+### Sử dụng AI tuần này
+- Có / Không: <công cụ, phần việc, chi tiết ở docs/AI_USAGE_DECLARATION.md>
+```
+
+## Checkpoint cần có theo từng tuần (từ Student Guide)
+
+| Tuần | Cần thể hiện trong báo cáo |
+|---|---|
+| 1 | Sơ đồ kiến trúc v1 + danh sách dịch vụ kèm lý do; repo Git; kế hoạch tag (Project, Owner); tài nguyên đầu tiên; worklog tuần 1 |
+| 2 | Thành phần chính chạy thật; ảnh có Account ID/Region/giờ; code/template trên Git; worklog |
+| 3 | Tích hợp end-to-end; bảo mật; CloudWatch; IaC/script dựng lại; worklog |
+| 4 | Kết quả test + phân tích; báo cáo chi phí + bằng chứng dọn dẹp; báo cáo cuối, video, khai báo AI; worklog |
+
+Câu hỏi **"Có dùng AI không?"** trả lời nhất quán với `AI_USAGE_DECLARATION.md` và worklog. Nếu có dùng (kể cả để soạn tài liệu), chọn **Có**.
