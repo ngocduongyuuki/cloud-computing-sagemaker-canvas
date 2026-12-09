@@ -1,0 +1,12 @@
+# Không commit bí mật / dữ liệu nhạy cảm
+.env
+*.pem
+*.ppk
+.aws/
+credentials
+*.key
+# File tạm
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+node_modules/
