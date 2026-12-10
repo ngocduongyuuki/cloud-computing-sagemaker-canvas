@@ -8,7 +8,6 @@ Khai báo **mọi lần dùng AI đáng kể**. Nếu không dùng AI thì ghi "
 | | | | |
 | | | | |
 
-> Hàng đầu đã điền sẵn **phần AI dùng**; cột cuối **bạn phải tự điền** sau khi đọc và chỉnh. Nếu dùng thêm Antigravity/ChatGPT/Gemini/Amazon Q thì thêm hàng, ghi rõ ngày và phần việc.
 
 ## Đóng góp của từng thành viên
 
