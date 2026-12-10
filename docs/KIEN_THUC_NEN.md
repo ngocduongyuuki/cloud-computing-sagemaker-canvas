@@ -1,6 +1,4 @@
-# Kiến thức nền (để hiểu và trả lời vấn đáp)
-
-Giải thích bằng tiếng Việt đơn giản. Một số chi tiết (thời gian build, số dòng tối thiểu, giá) **phải kiểm tra lại trong tài liệu AWS hoặc trên Console**, mình đánh dấu **[XÁC MINH]**.
+# Kiến thức nền 
 
 ## 1. Bài toán và dữ liệu
 
@@ -29,7 +27,7 @@ Chọn chỉ số chính cho báo cáo và **giải thích vì sao** (ví dụ b
 ## 3. Các dịch vụ AWS trong đề
 
 - **S3:** kho lưu file (dataset, kết quả). Bật *Block Public Access*, mã hoá, gắn tag.
-- **IAM `LabRole`:** vai trò có sẵn của Learner Lab; mọi dịch vụ dùng nó, **không tạo role mới**.
+- **IAM `LabRole`:** vai trò có sẵn của Learner Lab; mọi dịch vụ dùng nó, `không tạo role mới`.
 - **SageMaker Domain:** "không gian làm việc" gom người dùng, cài đặt và các ứng dụng (Studio, Canvas). Cần một role thực thi (ở đây là LabRole) và cấu hình mạng.
 - **User profile:** một người dùng bên trong Domain; từ đó mở Canvas/Studio.
 - **SageMaker Canvas:** ứng dụng **không cần code** để import dữ liệu, huấn luyện, xem phân tích, dự đoán. **Tính phí theo thời gian phiên đang mở → phải log out [XÁC MINH giá].**
@@ -54,7 +52,7 @@ Cho biết **cột nào ảnh hưởng nhiều nhất** đến dự đoán. Cầ
 
 ## 6. Model tự viết trong notebook
 
-Dùng scikit-learn (ví dụ Logistic Regression, Random Forest) hoặc XGBoost, **cùng `train.csv`, cùng `test.csv`, seed cố định**, tính **cùng chỉ số** như Canvas. Ghi: thời gian huấn luyện, công sức viết code, độ khó tinh chỉnh. Đây là cơ sở để nhận xét Canvas tiện và hạn chế ở đâu.
+Dùng scikit-learn (ví dụ Logistic Regression, Random Forest) hoặc XGBoost, `cùng `train.csv`, cùng `test.csv`, seed cố định`, tính `cùng chỉ số` như Canvas. Ghi: thời gian huấn luyện, công sức viết code, độ khó tinh chỉnh. Đây là cơ sở để nhận xét Canvas tiện và hạn chế ở đâu.
 
 ## 7. Batch prediction
 
