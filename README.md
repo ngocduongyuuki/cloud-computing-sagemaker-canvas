@@ -47,20 +47,20 @@ flowchart LR
   CMP --> R["Báo cáo + video demo"]
 ```
 
+![Kiến trúc v1](docs/diagrams/architecture-v1.png)
+
 Điểm thiết kế quan trọng: **tách sẵn `test.csv` trước khi đưa vào Canvas**, để Canvas và notebook được chấm trên **cùng một tập kiểm tra** thì so sánh mới công bằng.
 
 ## 3. Tài liệu trong repo
 
 | File | Mục đích |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Quy tắc cho AI (Antigravity...) khi hỗ trợ làm repo này |
 | [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md) | Yêu cầu đề bài và checklist nghiệm thu |
 | [docs/RUBRIC_SELF_CHECK.md](docs/RUBRIC_SELF_CHECK.md) | Tóm tắt rubric 100 điểm, gói nộp, vấn đáp, checklist trước khi nộp |
 | [docs/AWS_LAB_RULES.md](docs/AWS_LAB_RULES.md) | Giới hạn Learner Lab, chi phí, bảo mật, cleanup |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Kế hoạch 4 tuần theo mốc báo cáo |
 | [docs/TASK_BREAKDOWN.md](docs/TASK_BREAKDOWN.md) | Danh sách task, phân công, test matrix |
 | [docs/WORKLOG_TEMPLATE.md](docs/WORKLOG_TEMPLATE.md) | Mẫu worklog hằng tuần (theo Phụ lục A của GVHD) |
-| [docs/GIAO_VIEC_VAN_TUAN_1.md](docs/GIAO_VIEC_VAN_TUAN_1.md) | Yêu cầu chi tiết giao cho Vân trong tuần 1 (sơ đồ, bảng dịch vụ...) |
 | [docs/BAO_CAO_TUAN_TEMPLATE.md](docs/BAO_CAO_TUAN_TEMPLATE.md) | Mẫu nội dung báo cáo tuần nộp trên hệ thống |
 | [docs/AI_USAGE_DECLARATION.md](docs/AI_USAGE_DECLARATION.md) | Khai báo dùng AI (theo Phụ lục B của GVHD) |
 | [docs/KIEN_THUC_NEN.md](docs/KIEN_THUC_NEN.md) | Giải thích khái niệm để chuẩn bị vấn đáp |
