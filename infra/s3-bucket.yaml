@@ -1,0 +1,40 @@
+# Bản nháp do AI hỗ trợ soạn. Sinh viên phải đọc, hiểu và chỉnh sửa trước khi nộp.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Create an S3 bucket with Block Public Access, SSE-S3 encryption, and Project/Owner tags for SageMaker Canvas lab.
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Globally unique name for the S3 bucket.
+  ProjectTag:
+    Type: String
+    Default: sagemaker-canvas-ml
+    Description: Value for the Project tag.
+  OwnerTag:
+    Type: String
+    Description: Student ID of the bucket owner (e.g. 24110038 or 24110065).
+
+Resources:
+  ProjectDatasetBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+Outputs:
+  BucketName:
+    Description: Name of the created S3 bucket.
+    Value: !Ref ProjectDatasetBucket

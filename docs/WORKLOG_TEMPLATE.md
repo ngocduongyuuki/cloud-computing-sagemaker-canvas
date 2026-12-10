@@ -1,8 +1,8 @@
 # Worklog — mẫu theo Phụ lục A của GVHD
 
-**Mỗi sinh viên một file mỗi tuần**, đặt tên: `docs/worklogs/week-01-<MSSV>.md` (ví dụ `week-01-24110038.md`). Đủ 4 tuần.
+Mỗi sinh viên một file mỗi tuần, đặt tên: `docs/worklogs/week-01-<MSSV>.md` (ví dụ `week-01-24110038.md`). Đủ 4 tuần.
 
-> Đừng điền trước. Ghi **ngay sau mỗi buổi làm** (ngày, việc, giờ thật). Ghi cả **lỗi gặp và cách xử lý**: đây là thứ vấn đáp sẽ hỏi. Mỗi tuần ≥ 8,0 giờ/người.
+> Đừng điền trước. Ghi ngay sau mỗi buổi làm (ngày, việc, giờ thật). Ghi cả lỗi gặp và cách xử lý: đây là thứ vấn đáp sẽ hỏi. Mỗi tuần ≥ 8,0 giờ/người.
 
 ---
 
@@ -15,7 +15,7 @@
 | | | | | | |
 | | | | | | |
 | | | | | | |
-| **Tổng** | | **≥ 8,0** | | | |
+| **Tổng** | | ≥ 8,0 | | | |
 
 ### Ví dụ mức độ chi tiết (MINH HOẠ, xoá khi dùng, không phải dữ liệu thật)
 

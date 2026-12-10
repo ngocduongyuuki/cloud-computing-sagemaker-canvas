@@ -1,6 +1,6 @@
 # Mẫu nội dung báo cáo tuần (nộp trên hệ thống quản lý đề tài)
 
-Hệ thống cho nhập nội dung bằng **Markdown** và đính kèm tệp (tuỳ chọn). Mỗi tuần nộp một lần, hạn **15:00 thứ Sáu** (xem [ROADMAP.md](ROADMAP.md)). Chỉ ghi **việc đã làm thật** và số liệu thật; chưa làm thì ghi rõ chưa làm hoặc BLOCKED.
+Hệ thống cho nhập nội dung bằng Markdown và đính kèm tệp tuỳ chọn (tối đa 5MB, chỉ nhận pdf, doc, docx, zip, ppt, pptx, xlsx; không nhận ảnh trực tiếp). Mỗi tuần nộp một lần, mốc 15:00 thứ Sáu trên hệ thống (xem [ROADMAP.md](ROADMAP.md)). Chỉ ghi việc đã làm thật và số liệu thật; chưa làm thì ghi rõ chưa làm hoặc BLOCKED.
 
 Nội dung dán vào ô "Nội dung":
 
@@ -31,10 +31,16 @@ Nội dung dán vào ô "Nội dung":
 
 ### Minh chứng
 - Worklog: <link file trong repo>
-- Ảnh/Evidence: <thư mục evidence/ trong repo hoặc tệp đính kèm> (ảnh đính kèm cho GVHD là bản gốc, không cắt/sửa)
+- Ảnh gốc (không cắt, không sửa): gói vào file zip hoặc pdf không quá 5MB để đính kèm trên hệ thống.
+- Ảnh đã che thông tin nhạy cảm: đưa vào thư mục evidence/ trong repo.
 
 ### Sử dụng AI tuần này
-- Có / Không: <công cụ, phần việc, chi tiết ở docs/AI_USAGE_DECLARATION.md>
+- Có / Không: <nếu Có, điền 5 ô dưới đây; dùng nhiều công cụ thì lặp lại khối này cho từng công cụ>
+- **Công cụ AI:** <tên công cụ>
+- **Phiên bản/model:** <phiên bản hoặc model>
+- **Prompt đã dùng:** <tóm tắt hoặc nguyên văn prompt>
+- **Nội dung AI tạo ra:** <AI đã tạo gì>
+- **Phần bạn đã sửa/hoàn thiện:** <bạn đã kiểm tra, sửa gì>
 ```
 
 ## Checkpoint cần có theo từng tuần (từ Student Guide)
@@ -46,4 +52,4 @@ Nội dung dán vào ô "Nội dung":
 | 3 | Tích hợp end-to-end; bảo mật; CloudWatch; IaC/script dựng lại; worklog |
 | 4 | Kết quả test + phân tích; báo cáo chi phí + bằng chứng dọn dẹp; báo cáo cuối, video, khai báo AI; worklog |
 
-Câu hỏi **"Có dùng AI không?"** trả lời nhất quán với `AI_USAGE_DECLARATION.md` và worklog. Nếu có dùng (kể cả để soạn tài liệu), chọn **Có**.
+Câu hỏi "Có dùng AI không?" trả lời nhất quán với `AI_USAGE_DECLARATION.md` và worklog. Nếu có dùng (kể cả để soạn tài liệu), chọn Có và điền đủ 5 ô cho từng công cụ trên hệ thống.

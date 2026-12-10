@@ -23,7 +23,7 @@
 
 Canvas và Studio là dịch vụ tính phí theo thời gian chạy, nên:
 
-- **Luôn log out khỏi Canvas** khi không dùng (đề yêu cầu rõ). Chỉ đóng tab trình duyệt là chưa đủ để chắc chắn dừng phiên.
+- Luôn log out khỏi Canvas khi không dùng (đề yêu cầu rõ). Chỉ đóng tab trình duyệt là chưa đủ để chắc chắn dừng phiên.
 - Tắt (shut down) các app đang chạy trong Studio (notebook kernel, instance) khi xong buổi.
 - Standard build chạy lâu hơn Quick build; lên lịch trước và theo dõi.
 - Số tiền cụ thể xem trang giá chính thức của AWS và mục Billing/Cost Explorer trong lab. Không giả định chi phí bằng 0; Cost Explorer có độ trễ nên ghi "pending" nếu chưa cập nhật.
@@ -47,14 +47,14 @@ Canvas và Studio là dịch vụ tính phí theo thời gian chạy, nên:
 
 Thứ tự gợi ý:
 
-1. **Log out** khỏi Canvas.
-2. **Tắt app/instance** đang chạy trong Studio.
+1. Log out khỏi Canvas.
+2. Tắt app/instance đang chạy trong Studio.
 3. Lưu kết quả cần cho báo cáo (ảnh, file kết quả dự đoán, chỉ số) trước khi xoá.
 4. Xoá tài nguyên của dự án khi không còn cần: user profile/Domain (cuối đợt), model/endpoint nếu có, file tạm trên S3.
 5. Kiểm tra tài nguyên còn sót, ví dụ: app còn chạy, endpoint, file system đi kèm Domain, bucket. Cách kiểm tra chính xác cần xác minh trên Console.
 6. Ghi lại: đã dọn gì, còn gì (và vì sao), chi phí đang hiển thị kèm thời điểm.
 
-> **End Lab không chứng minh đã cleanup.** Phải kiểm tra tài nguyên còn lại và có bằng chứng.
+> End Lab không chứng minh đã cleanup. Phải kiểm tra tài nguyên còn lại và có bằng chứng.
 
 Không xoá tài nguyên không thuộc dự án của nhóm.
 

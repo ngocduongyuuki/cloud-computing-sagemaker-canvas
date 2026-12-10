@@ -5,6 +5,9 @@
 .aws/
 credentials
 *.key
+# Dữ liệu dataset
+data/
+*.csv
 # File tạm
 .DS_Store
 __pycache__/

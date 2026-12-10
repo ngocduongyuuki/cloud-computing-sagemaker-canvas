@@ -1,10 +1,10 @@
-# Kiến thức nền 
+# Kiến thức nền
 
 ## 1. Bài toán và dữ liệu
 
 - **Phân loại (classification):** dự đoán một *nhãn* cho mỗi dòng dữ liệu. Ví dụ: sinh viên này *bỏ học / không bỏ học*; khách này *rời dịch vụ / ở lại*. Có 2 nhóm (nhị phân) hoặc nhiều nhóm.
-- **Cột mục tiêu (target):** cột cần dự đoán. **Đặc trưng (feature):** các cột còn lại dùng để dự đoán.
-- **Tập train / test:** train để *học*, test để *chấm* trên dữ liệu mô hình chưa thấy. Nhóm tự tách `train.csv`/`test.csv` **trước khi** đưa vào Canvas để Canvas và notebook chấm trên **cùng** tập test.
+- **Cột mục tiêu (target):** cột cần dự đoán. Đặc trưng (feature): các cột còn lại dùng để dự đoán.
+- **Tập train / test:** train để *học*, test để *chấm* trên dữ liệu mô hình chưa thấy. Nhóm tự tách `train.csv`/`test.csv` trước khi đưa vào Canvas để Canvas và notebook chấm trên cùng tập test.
 - **Rò rỉ dữ liệu (data leakage):** đặc trưng "biết trước đáp án" (ví dụ cột chỉ có sau khi sự kiện xảy ra) làm kết quả đẹp giả. Phải kiểm tra khi chọn cột.
 - **Mất cân bằng lớp:** nếu 95% là "ở lại", mô hình đoán toàn "ở lại" vẫn đúng 95%. Vì thế đừng chỉ nhìn accuracy.
 - **Dataset gợi ý (nhóm tự kiểm tra giấy phép, số dòng, nguồn trước khi chọn) [XÁC MINH]:**
@@ -22,7 +22,7 @@
 | AUC | Khả năng phân biệt hai lớp, độc lập với ngưỡng cắt |
 | Confusion matrix | Bảng đếm đúng/sai theo từng lớp; cho thấy mô hình nhầm kiểu nào |
 
-Chọn chỉ số chính cho báo cáo và **giải thích vì sao** (ví dụ bài toán bỏ học thường quan tâm recall vì bỏ sót sinh viên nguy cơ tốn kém hơn).
+Chọn chỉ số chính cho báo cáo và giải thích vì sao (ví dụ bài toán bỏ học thường quan tâm recall vì bỏ sót sinh viên nguy cơ tốn kém hơn).
 
 ## 3. Các dịch vụ AWS trong đề
 
@@ -30,17 +30,17 @@ Chọn chỉ số chính cho báo cáo và **giải thích vì sao** (ví dụ b
 - **IAM `LabRole`:** vai trò có sẵn của Learner Lab; mọi dịch vụ dùng nó, `không tạo role mới`.
 - **SageMaker Domain:** "không gian làm việc" gom người dùng, cài đặt và các ứng dụng (Studio, Canvas). Cần một role thực thi (ở đây là LabRole) và cấu hình mạng.
 - **User profile:** một người dùng bên trong Domain; từ đó mở Canvas/Studio.
-- **SageMaker Canvas:** ứng dụng **không cần code** để import dữ liệu, huấn luyện, xem phân tích, dự đoán. **Tính phí theo thời gian phiên đang mở → phải log out [XÁC MINH giá].**
+- **SageMaker Canvas:** ứng dụng không cần code để import dữ liệu, huấn luyện, xem phân tích, dự đoán. Tính phí theo thời gian phiên đang mở → phải log out [XÁC MINH giá].
 - **SageMaker Studio:** môi trường phát triển có notebook (Jupyter) để viết model tự code.
 - **CloudWatch:** nơi xem log/metric/dashboard/alarm.
-- **Cost Explorer:** xem chi phí theo dịch vụ và theo **tag** (tag cần được kích hoạt làm cost allocation tag, có thể mất thời gian mới hiện **[XÁC MINH]**).
+- **Cost Explorer:** xem chi phí theo dịch vụ và theo tag (tag cần được kích hoạt làm cost allocation tag, có thể mất thời gian mới hiện [XÁC MINH]).
 
 ## 4. Quick build và Standard build
 
 | | Quick build | Standard build |
 |---|---|---|
 | Mục đích | Thử nhanh, xem hướng đi | Cố gắng đạt chất lượng tốt hơn |
-| Thời gian | Ngắn hơn | Lâu hơn nhiều (có thể hàng giờ) **[XÁC MINH]** |
+| Thời gian | Ngắn hơn | Lâu hơn nhiều (có thể hàng giờ) [XÁC MINH] |
 | Cách làm | Ít thuật toán/ít thử nghiệm hơn | Thử nhiều thuật toán, tối ưu tham số |
 | Lưu ý Lab | Rẻ hơn | Lên lịch sớm; theo dõi ngân sách và thời lượng phiên Lab |
 
@@ -48,11 +48,11 @@ Báo cáo nên ghi: thời gian thực tế của mỗi loại, chỉ số, và 
 
 ## 5. Feature importance
 
-Cho biết **cột nào ảnh hưởng nhiều nhất** đến dự đoán. Cần: (1) chỉ ra top đặc trưng, (2) **giải thích bằng lời** vì sao hợp lý (hoặc đáng ngờ → nghi rò rỉ dữ liệu), (3) so với notebook (ví dụ `feature_importances_` hoặc permutation importance).
+Cho biết cột nào ảnh hưởng nhiều nhất đến dự đoán. Cần: (1) chỉ ra top đặc trưng, (2) giải thích bằng lời vì sao hợp lý (hoặc đáng ngờ → nghi rò rỉ dữ liệu), (3) so với notebook (ví dụ `feature_importances_` hoặc permutation importance).
 
 ## 6. Model tự viết trong notebook
 
-Dùng scikit-learn (ví dụ Logistic Regression, Random Forest) hoặc XGBoost, `cùng `train.csv`, cùng `test.csv`, seed cố định`, tính `cùng chỉ số` như Canvas. Ghi: thời gian huấn luyện, công sức viết code, độ khó tinh chỉnh. Đây là cơ sở để nhận xét Canvas tiện và hạn chế ở đâu.
+Dùng scikit-learn (ví dụ Logistic Regression, Random Forest) hoặc XGBoost, cùng `train.csv`, cùng `test.csv`, seed cố định, tính `cùng chỉ số` như Canvas. Ghi: thời gian huấn luyện, công sức viết code, độ khó tinh chỉnh. Đây là cơ sở để nhận xét Canvas tiện và hạn chế ở đâu.
 
 ## 7. Batch prediction
 
