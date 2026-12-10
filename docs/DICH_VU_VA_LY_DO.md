@@ -1,0 +1,22 @@
+- **Quy ước:** mục ghi [XÁC MINH] là chưa kiểm tra được trên Learner Lab; sửa lại theo thực tế sau W1-06 và W1-08.
+- **Sơ đồ đối chiếu:** [architecture-v1.png](diagrams/architecture-v1.png). Mỗi dịch vụ dưới đây là một khối trong sơ đồ; khối CloudWatch, Cost Explorer và VPC đang ở trạng thái "dự kiến".
+
+| Dịch vụ | Vai trò trong kiến trúc | Lý do chọn | Giới hạn Learner Lab liên quan | Lưu ý chi phí / bảo mật |
+|---|---|---|---|---|
+| Amazon S3 | Lưu trữ train.csv, test.csv và kết quả dự đoán. | Dùng chung một nơi lưu trữ cho Canvas và notebook, giúp hai mô hình sử dụng cùng dữ liệu để so sánh. | Chỉ dùng us-east-1 (hoặc us-west-2). Bucket gắn tag `Project`, `Owner`theo yêu cầu. | Chặn truy cập công khai, bật mã hóa dữ liệu, chỉ lưu những tệp cần thiết và xóa tệp tạm khi hoàn thành. |
+| IAM LabRole | Cho phép SageMaker truy cập các dịch vụ khác(  như S3). | Learner Lab không cho tạo IAM user/role nên dùng LabRole có sẵn.Không có phương án thay thế. | Không tạo role mới, không sửa LabRole. | Nếu gặp AccessDenied: không tìm cách vượt quyền, chụp ảnh lỗi, ghi BLOCKED, báo nhóm trưởng để hỏi GVHD. Không đưa credentials vào Git. |
+| VPC mặc định | Cung cấp môi trường mạng cho SageMaker Domain hoạt động.| Đề tài không yêu cầu thiết kế mạng nên dùng VPC mặc định để không cần tự thiết kế mạng. Có thể thay thế bằng VPC tự tạo. | Kiểm tra VPC mặc định và subnet có ở us-east-1 hay không [XÁC MINH ở W1-08]. | Không tạo thêm tài nguyên mạng (NAT gateway...) nếu chưa hỏi GVHD|
+| SageMaker Domain và User Profile |Tạo môi trường để người dùng truy cập SageMaker Canvas và Studio. Domain là không gian làm việc; user profile là người dùng trong Domain. Phải có cả hai thì mới mở được Canvas và Studio. | Là thành phần cần thiết để sử dụng Canvas và Studio. Không có phương án thay thế trong đề tài.| Dùng LabRole, kiểm tra quyền tạo Domain. | Domain có thể đi kèm tài nguyên phụ nên phải kiểm tra khi dọn dẹp cuối đợt. |
+| SageMaker Canvas | Tạo mô hình máy học thông qua giao diện. Import dữ liệu, Quick build, Standard build, xem feature importance, batch prediction trên `test.csv`. | Đề yêu cầu AutoML không cần viết mã huấn luyện mô hình.Nhưng có thể thay thế bằng mô hình tự viết trong notebook. | Tối đa 2 notebook/app SageMaker cùng lúc. Standard build lâu (tài liệu AWS ghi khoảng 2 đến 4 giờ) nên cần lên lịch trong thời lượng phiên Lab [XÁC MINH khi chạy]. | Tính phí theo thời gian phiên đang mở, đến khi log out [^1]. Đăng xuất Canvas sau khi sử dụng để tránh phát sinh chi phí phiên làm việc. |
+| SageMaker Studio (notebook) | Viết mã, huấn luyện và dự đoán trên cùng `test.csv`. | Cần một mô hình tự viết để đối chiếu với Canvas. Có thể thay bằng chạy notebook trên máy cá nhân, nhưng không có bằng chứng chạy trên AWS.| Tối đa 2 notebook/app cùng lúc; chỉ dùng loại instance được phép [XÁC MINH loại nào]. | Tính phí theo thời gian instance chạy. Shut down app/kernel sau mỗi buổi. Notebook lưu vào Git, không chứa credentials. |
+| CloudWatch (dự kiến) | Hỗ trợ kiểm tra hoạt động và tìm lỗi của dịch vụ AWS. | Có sẵn, tự nhận log của SageMaker, không cần cài thêm. | Chưa biết LabRole có xem được log, metric, dashboard, alarm hay không [XÁC MINH, kiểm tra ở tuần 3]. | Lưu log có thể phát sinh phí nhỏ [XÁC MINH]. Log không được chứa dữ liệu nhạy cảm. Nếu bị chặn quyền thì ghi rõ giới hạn trong báo cáo. |
+| Cost Explorer và tag (dự kiến) | Xem chi phí theo dịch vụ và theo tag `Project=sagemaker-canvas-ml` để báo cáo chi phí thực tế cuối đợt. | Là công cụ xem chi phí chuẩn của AWS; tag giúp tách chi phí của dự án. | Chưa biết Lab có cho mở Billing/Cost Explorer không [XÁC MINH]. | Dữ liệu chi phí có thể cập nhật chậm; không tự kết luận chi phí bằng 0 khi chưa kiểm tra. Tag phải được kích hoạt làm cost allocation tag và có thể mất tới 24 giờ mới hiện[^2]|
+
+[^1]: AWS, Amazon SageMaker Canvas FAQs: https://aws.amazon.com/sagemaker/canvas/faqs/
+[^2]: AWS, Activating user-defined cost allocation tags: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html
+
+
+- Sơ đồ [architecture-v1.png](diagrams/architecture-v1.png) có đủ 8 khối ở bảng trên.
+- README mô tả cùng luồng: S3, Canvas (Quick build, Standard build, batch prediction), Studio notebook, so sánh trên cùng `test.csv`. README chưa nêu VPC mặc định, CloudWatch và Cost Explorer; các khối này hiện chỉ có trong sơ đồ và đang đánh dấu "dự kiến".
+- Khi sơ đồ cuối được cập nhật ở tuần 2 đến 4, sửa lại các ô [XÁC MINH] cho khớp hệ thống đã triển khai.
+
