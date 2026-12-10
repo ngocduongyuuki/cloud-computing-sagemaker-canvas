@@ -28,7 +28,7 @@ Sản phẩm dự kiến theo đề:
 4. Phân tích feature importance (đặc trưng nào ảnh hưởng nhiều nhất đến dự đoán).
 5. So sánh với mô hình tự viết trong notebook.
 
-> Giải thích chi tiết từng khái niệm xem [docs/KIEN_THUC_NEN.md](docs/KIEN_THUC_NEN.md).
+> Giải thích chi tiết từng khái niệm xem [docs/07-KIEN_THUC_NEN.md](docs/07-KIEN_THUC_NEN.md).
 
 ## 2. Kiến trúc đề xuất
 
@@ -48,29 +48,32 @@ flowchart LR
   CMP --> R["Báo cáo + video demo"]
 ```
 
-![Kiến trúc v1](docs/diagrams/architecture-v1.png)
 
 Điểm thiết kế quan trọng: tách sẵn `test.csv` trước khi đưa vào Canvas, để Canvas và notebook được chấm trên cùng một tập kiểm tra thì so sánh mới công bằng.
 
-## 3. Tài liệu trong repo
+## 3. Tài liệu & Báo cáo tuần trong repo
 
 | File | Mục đích |
 |---|---|
-| [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md) | Yêu cầu đề bài và checklist nghiệm thu |
-| [docs/RUBRIC_SELF_CHECK.md](docs/RUBRIC_SELF_CHECK.md) | Tóm tắt rubric 100 điểm, gói nộp, vấn đáp, checklist trước khi nộp |
-| [docs/AWS_LAB_RULES.md](docs/AWS_LAB_RULES.md) | Giới hạn Learner Lab, chi phí, bảo mật, cleanup |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Kế hoạch 4 tuần theo mốc báo cáo |
-| [docs/TASK_BREAKDOWN.md](docs/TASK_BREAKDOWN.md) | Danh sách task, phân công, test matrix |
-| [docs/TAG_PLAN.md](docs/TAG_PLAN.md) | Kế hoạch gắn tag Project và Owner cho tài nguyên AWS |
-| [docs/WORKLOG_TEMPLATE.md](docs/WORKLOG_TEMPLATE.md) | Mẫu worklog hằng tuần (theo Phụ lục A của GVHD) |
-| [docs/BAO_CAO_TUAN_TEMPLATE.md](docs/BAO_CAO_TUAN_TEMPLATE.md) | Mẫu nội dung báo cáo tuần nộp trên hệ thống |
-| [docs/AI_USAGE_DECLARATION.md](docs/AI_USAGE_DECLARATION.md) | Khai báo dùng AI (theo Phụ lục B của GVHD) |
-| [docs/KIEN_THUC_NEN.md](docs/KIEN_THUC_NEN.md) | Giải thích khái niệm để chuẩn bị vấn đáp |
+| [week-01.md](week-01.md) | Báo cáo & worklog chung Tuần 1 (Ngọc + Vân) |
+| [week-02.md](week-02.md) | Báo cáo & worklog chung Tuần 2 (chờ điền) |
+| [week-03.md](week-03.md) | Báo cáo & worklog chung Tuần 3 (chờ điền) |
+| [week-04.md](week-04.md) | Báo cáo & worklog chung Tuần 4 (chờ điền) |
+| [docs/00-PROJECT_REQUIREMENTS.md](docs/00-PROJECT_REQUIREMENTS.md) | Yêu cầu đề bài và checklist nghiệm thu |
+| [docs/01-RUBRIC_SELF_CHECK.md](docs/01-RUBRIC_SELF_CHECK.md) | Tóm tắt rubric 100 điểm, gói nộp, vấn đáp, checklist trước khi nộp |
+| [docs/02-AWS_LAB_RULES.md](docs/02-AWS_LAB_RULES.md) | Giới hạn Learner Lab, chi phí, bảo mật, cleanup |
+| [docs/03-ROADMAP.md](docs/03-ROADMAP.md) | Kế hoạch 4 tuần theo mốc báo cáo |
+| [docs/04-TASK_BREAKDOWN.md](docs/04-TASK_BREAKDOWN.md) | Danh sách task, phân công, test matrix |
+| [docs/05-TAG_PLAN.md](docs/05-TAG_PLAN.md) | Kế hoạch gắn tag Project và Owner cho tài nguyên AWS |
+| [docs/08-WORKLOG_TEMPLATE.md](docs/08-WORKLOG_TEMPLATE.md) | Mẫu worklog hằng tuần (theo Phụ lục A của GVHD) |
+| [docs/09-BAO_CAO_TUAN_TEMPLATE.md](docs/09-BAO_CAO_TUAN_TEMPLATE.md) | Mẫu nội dung báo cáo tuần nộp trên hệ thống |
+| [docs/10-AI_USAGE_DECLARATION.md](docs/10-AI_USAGE_DECLARATION.md) | Khai báo dùng AI (theo Phụ lục B của GVHD) |
+| [docs/07-KIEN_THUC_NEN.md](docs/07-KIEN_THUC_NEN.md) | Giải thích khái niệm để chuẩn bị vấn đáp |
 | [scripts/README.md](scripts/README.md) | Hướng dẫn chạy script tách tập train/test |
 | [infra/README.md](infra/README.md) | Hướng dẫn template CloudFormation tạo S3 bucket |
 
 ## 4. Trạng thái
 
-Đang chuẩn bị. Chưa triển khai AWS, chưa có kết quả build hay số liệu nào. Mọi tham số kỹ thuật trong tài liệu là đề xuất, sẽ xác nhận trong tuần 1.
+Tuần 1 (đang hoàn thiện): đã kiểm tra Default VPC (`us-east-1`), tạo SageMaker Domain `myDomain` và user profile bằng `LabRole` (`InService`), mở được SageMaker Canvas, và đã xử lý log out (gặp lỗi 502 Bad Gateway, đã vào User profile xoá thủ công app Canvas và End Lab). Phần S3 / dataset / tag đã soạn template/script/kế hoạch (`infra/s3-bucket.yaml`, `scripts/split_dataset.py`, `docs/05-TAG_PLAN.md`), chưa xác nhận triển khai trên AWS. Chưa có kết quả build hay số liệu mô hình nào.
 
-Repo dùng dữ liệu công khai/giả lập, không chứa credentials. Bằng chứng gốc (có Account ID, Region, thời gian) lưu riêng để nộp; xem [docs/AWS_LAB_RULES.md](docs/AWS_LAB_RULES.md).
+Repo dùng dữ liệu công khai/giả lập, không chứa credentials. Bằng chứng gốc (có Account ID, Region, thời gian) lưu riêng để nộp; xem [docs/02-AWS_LAB_RULES.md](docs/02-AWS_LAB_RULES.md).

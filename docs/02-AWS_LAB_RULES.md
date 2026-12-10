@@ -81,5 +81,3 @@ Trên AWS:
 | Standard build chạy lâu, có thể vượt thời lượng một phiên Lab | Thử build nhỏ trước; kiểm tra build có tiếp tục khi phiên Lab hết hạn hay không |
 | Hết ngân sách Lab | Theo dõi mỗi phiên; log out Canvas; dùng dataset nhỏ vừa đủ |
 | Dataset không phù hợp (quá ít dòng, mất cân bằng nặng) | Kiểm tra điều kiện tối thiểu của Canvas trong tài liệu AWS trước khi chốt |
-
-Tham khảo (nên đọc trực tiếp): tài liệu SageMaker Canvas trên docs.aws.amazon.com và hướng dẫn Learner Lab của khoá học.

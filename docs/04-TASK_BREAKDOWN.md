@@ -20,9 +20,9 @@ Checkpoint của giảng viên: sơ đồ v1 và danh sách dịch vụ kèm lý
 |---|---|---|---|---:|---:|---|---|
 | W1-01 | Đọc đề và rubric, chốt phân công, tạo repo, đẩy tài liệu khung | A | P0 | 1,0 | 0,5 | — | Repo có README và docs; cả hai có commit |
 | W1-02 | Ghi chú kiến thức: AutoML, Domain, Canvas, Studio, Quick và Standard build, chỉ số đánh giá | B | P0 | 0,5 | 1,5 | — | Ghi chú tiếng Việt, giải thích được bằng lời |
-| W1-03 | Ghi chú S3, LabRole, tag, Cost Explorer và kế hoạch tag (docs/TAG_PLAN.md) | A | P0 | 1,5 | 0,5 | — | Có kế hoạch tag Project và Owner |
+| W1-03 | Ghi chú S3, LabRole, tag, Cost Explorer và kế hoạch tag (docs/05-TAG_PLAN.md) | A | P0 | 1,5 | 0,5 | — | Có kế hoạch tag Project và Owner |
 | W1-04 | Chọn bài toán và dataset, kiểm tra giấy phép, tách train.csv và test.csv | A | P0 | 1,5 | 1,0 | W1-02 | Mô tả dataset (nguồn, số dòng, số cột, cột mục tiêu, tỷ lệ lớp); seed tách dữ liệu được ghi lại |
-| W1-05 | Sơ đồ kiến trúc v1 và bảng dịch vụ kèm lý do | B | P0 | 0,5 | 1,5 | W1-02, W1-03 | Sơ đồ PNG hoặc PDF dùng icon AWS; bảng dịch vụ trong docs/DICH_VU_VA_LY_DO.md |
+| W1-05 | Sơ đồ kiến trúc v1 và bảng dịch vụ kèm lý do | B | P0 | 0,5 | 1,5 | W1-02, W1-03 | Sơ đồ PNG hoặc PDF dùng icon AWS; bảng dịch vụ trong docs/06-DICH_VU_VA_LY_DO.md |
 | W1-06 | Lab preflight: Start Lab, xác nhận Account và Region, thử mở SageMaker, ghi quyền và ngân sách | A+B | P0 | 0,5 | 0,5 | — | Ảnh có Account ID, Region, giờ; BLOCKED kèm ảnh lỗi nếu bị chặn |
 | W1-07 | Tạo S3 bucket (chặn public, mã hoá, tag) và upload train.csv | A | P0 | 1,0 | 0,5 | W1-04, W1-06 | Ảnh bucket, cấu hình chặn public, mã hoá và tag |
 | W1-08 | Kiểm tra VPC mặc định và subnet, dùng LabRole, tạo Domain và user profile, mở Canvas, log out | B | P0 | 0,5 | 1,5 | W1-06 | Ảnh VPC, LabRole, Domain, Canvas đã log out; BLOCKED kèm ảnh lỗi nếu bị chặn |
@@ -71,7 +71,7 @@ Checkpoint: kết quả test và phân tích; báo cáo chi phí và bằng ch�
 | W4-04 | Báo cáo cuối (15 đến 30 trang) và sơ đồ cuối | A+B | P0 | 3,0 | 3,0 | W4-01 | Đủ cấu trúc, tự viết, có vấn đề gặp và bài học |
 | W4-05 | Video demo tối đa 10 phút, cả hai cùng nói | A+B | P0 | 1,0 | 1,0 | W4-04 | Quay thao tác thật trên Console |
 | W4-06 | Luyện vấn đáp, hỏi chéo nhau | A+B | P0 | 1,0 | 1,0 | W4-04 | Mỗi người giải thích được cả hệ thống |
-| W4-07 | Rà repo (không bí mật), đóng gói thư mục nộp, nộp báo cáo tuần 4 và hồ sơ lưu trữ (trưởng nhóm) | A | P0 | 1,0 | 1,0 | W4-06 | Checklist cuối trong RUBRIC_SELF_CHECK.md đã tick đủ |
+| W4-07 | Rà repo (không bí mật), đóng gói thư mục nộp, nộp báo cáo tuần 4 và hồ sơ lưu trữ (trưởng nhóm) | A | P0 | 1,0 | 1,0 | W4-06 | Checklist cuối trong 01-RUBRIC_SELF_CHECK.md đã tick đủ |
 
 ## Ma trận kiểm thử (kết quả mong đợi, CHƯA CHẠY)
 

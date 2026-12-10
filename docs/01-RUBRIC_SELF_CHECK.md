@@ -19,7 +19,7 @@ Bạn được chấm bằng hai thứ khác nhau:
 | 6 | Chi phí & dọn dẹp | 10 | Tag đủ; Cost Explorer theo dịch vụ/tag; có tối ưu chi phí; bằng chứng dừng/xoá | Tag `Project`/`Owner`; ảnh Cost Explorer; log out Canvas; xoá tài nguyên. |
 | 7 | Báo cáo & tài liệu | 10 | Cấu trúc tốt, tự viết, khớp bằng chứng, có "vấn đề gặp và bài học" | Báo cáo 15–30 trang theo cấu trúc ở mục 3. |
 | 8 | Video demo | 5 | ≤ 10 phút, hệ thống chạy thật, cả hai cùng nói | Quay thao tác thật trên Console. |
-| 9 | Quy trình, làm việc nhóm, minh bạch AI | 5 | Worklog đủ (≥ 8 giờ/tuần/người); đóng góp rõ; khai báo AI đầy đủ | `docs/worklogs/` và `docs/AI_USAGE_DECLARATION.md`. |
+| 9 | Quy trình, làm việc nhóm, minh bạch AI | 5 | Worklog đủ (≥ 8 giờ/tuần/người); đóng góp rõ; khai báo AI đầy đủ | `docs/worklogs/` và `docs/10-AI_USAGE_DECLARATION.md`. |
 
 Cách tính: điểm tiêu chí = điểm tối đa × mức (Excellent 100% / Good 75% / Satisfactory 50% / Insufficient 0–25%). Cả hai thường có cùng điểm nhóm, nhưng nếu worklog, lịch sử Git hoặc vấn đáp cho thấy ai đó làm ít hơn nhiều so với yêu cầu thì điểm người đó có thể bị điều chỉnh.
 
@@ -58,7 +58,7 @@ Cấu trúc báo cáo gợi ý của GVHD: Giới thiệu → Kiến trúc → T
 - Được chấm: bạn có mô tả được cụ thể (tên, thông số, giá trị) không; có kể được lỗi đã gặp và cách xử lý không; có giải thích được vì sao chọn vậy không; lời giải thích có khớp với bằng chứng không.
 - Không chấm: giải pháp đúng/tối ưu hay không (đã có rubric), việc có dùng AI (được phép nếu khai báo và hiểu), tiếng Anh hay kỹ năng thuyết trình.
 - Kết quả: Verified / Likely authentic → điểm giữ nguyên; Doubtful → phỏng vấn lại 5 câu mới, điểm bị giữ lại; Not verified → chuyển quy trình liêm chính học thuật của trường.
-- Hệ thống có mục Đợt báo cáo: đăng ký một khung giờ và có thể có bài kiểm tra trên máy tính, toàn màn hình. Chuẩn bị bằng cách luyện câu hỏi ở [KIEN_THUC_NEN.md](KIEN_THUC_NEN.md).
+- Hệ thống có mục Đợt báo cáo: đăng ký một khung giờ và có thể có bài kiểm tra trên máy tính, toàn màn hình. Chuẩn bị bằng cách luyện câu hỏi ở [07-KIEN_THUC_NEN.md](07-KIEN_THUC_NEN.md).
 
 Cách chuẩn bị:
 
@@ -68,7 +68,7 @@ Cách chuẩn bị:
 4. Hiểu phần của bạn cùng nhóm đủ để giải thích cách nó nối với phần mình.
 5. Giữ ảnh và template kể cả sau khi xoá tài nguyên AWS.
 
-Gợi ý câu hỏi để tự luyện nằm ở cuối [KIEN_THUC_NEN.md](KIEN_THUC_NEN.md).
+Gợi ý câu hỏi để tự luyện nằm ở cuối [07-KIEN_THUC_NEN.md](07-KIEN_THUC_NEN.md).
 
 ## 5. Checklist trước khi nộp (từ GVHD, đã Việt hoá)
 

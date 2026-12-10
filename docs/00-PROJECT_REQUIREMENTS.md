@@ -58,7 +58,7 @@ Checkpoint tuần 1 theo Student Guide:
 - SageMaker chỉ dùng các loại instance trong danh sách cho phép, tối đa 2 notebook/app chạy cùng lúc. Canvas và Studio đều là "app", nên theo dõi số app đang chạy.
 - Hết ngân sách → tài khoản bị vô hiệu hoá và mất toàn bộ. Giữ code, template, ảnh và kết quả trong Git/ổ đĩa riêng.
 - Không commit credentials, file `.pem/.ppk`, mật khẩu, API key vào Git hoặc báo cáo.
-- Điểm số chi tiết, gói nộp và vấn đáp: xem [RUBRIC_SELF_CHECK.md](RUBRIC_SELF_CHECK.md).
+- Điểm số chi tiết, gói nộp và vấn đáp: xem [01-RUBRIC_SELF_CHECK.md](01-RUBRIC_SELF_CHECK.md).
 
 ## 5. Mốc thời gian (theo hệ thống)
 
@@ -83,7 +83,7 @@ Báo cáo tuần nộp trên hệ thống quản lý đề tài, mỗi tuần m�
 - Tệp đính kèm (tuỳ chọn): tối đa 5MB, chỉ nhận `pdf`, `doc`, `docx`, `zip`, `ppt`, `pptx`, `xlsx` (không nhận ảnh trực tiếp; muốn đính kèm ảnh phải gói vào `zip` hoặc `pdf`).
 - Câu hỏi bắt buộc: *"Bạn có dùng LLM/AI code/AI agent hỗ trợ công việc tuần này không?"* (Có/Không). Nếu chọn Có, mỗi công cụ phải điền 5 ô: Công cụ AI, Phiên bản/model, Prompt đã dùng, Nội dung AI tạo ra, Phần bạn đã sửa/hoàn thiện (dùng nhiều công cụ thì thêm từng công cụ).
 
-Mẫu nội dung: [BAO_CAO_TUAN_TEMPLATE.md](BAO_CAO_TUAN_TEMPLATE.md).
+Mẫu nội dung: [09-BAO_CAO_TUAN_TEMPLATE.md](09-BAO_CAO_TUAN_TEMPLATE.md).
 
 ## 5c. Điều kiện đủ chấm và hồ sơ cuối (theo hướng dẫn của hệ thống)
 

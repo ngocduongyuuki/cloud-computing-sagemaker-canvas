@@ -1,6 +1,4 @@
-Bản nháp do AI hỗ trợ soạn. Sinh viên phải đọc, hiểu và chỉnh sửa trước khi nộp.
-
-# Kế hoạch gắn tag (Tag Plan)
+# Kế hoạch gắn tag (Tag Plan) (Bản mẫu chưa sửa)
 
 Dùng để gắn tag thống nhất trên các tài nguyên AWS của đồ án (task W1-03), phục vụ quản lý và theo dõi chi phí.
 

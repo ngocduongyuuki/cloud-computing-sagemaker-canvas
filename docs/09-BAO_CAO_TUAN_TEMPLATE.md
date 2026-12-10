@@ -1,14 +1,14 @@
 # Mẫu nội dung báo cáo tuần (nộp trên hệ thống quản lý đề tài)
 
-Hệ thống cho nhập nội dung bằng Markdown và đính kèm tệp tuỳ chọn (tối đa 5MB, chỉ nhận pdf, doc, docx, zip, ppt, pptx, xlsx; không nhận ảnh trực tiếp). Mỗi tuần nộp một lần, mốc 15:00 thứ Sáu trên hệ thống (xem [ROADMAP.md](ROADMAP.md)). Chỉ ghi việc đã làm thật và số liệu thật; chưa làm thì ghi rõ chưa làm hoặc BLOCKED.
+Hệ thống cho nhập nội dung bằng Markdown và đính kèm tệp tuỳ chọn (tối đa 5MB, chỉ nhận pdf, doc, docx, zip, ppt, pptx, xlsx; không nhận ảnh trực tiếp). Mỗi tuần nộp một lần, mốc 15:00 thứ Sáu trên hệ thống (xem [03-ROADMAP.md](03-ROADMAP.md)). Chỉ ghi việc đã làm thật và số liệu thật; chưa làm thì ghi rõ chưa làm hoặc BLOCKED.
 
 Nội dung dán vào ô "Nội dung":
 
 ```markdown
 ## Báo cáo tuần <số>
 
-**Nhóm:** <tên đề tài>  
-**Repo:** <link GitHub>
+**Nhóm:** <Building a No-Code ML Model with SageMaker Canvas>  
+**Repo:** <https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas>
 
 ### Vai trò và số giờ thực tế
 | Sinh viên | Vai trò | Giờ thực tế tuần này |
@@ -52,4 +52,4 @@ Nội dung dán vào ô "Nội dung":
 | 3 | Tích hợp end-to-end; bảo mật; CloudWatch; IaC/script dựng lại; worklog |
 | 4 | Kết quả test + phân tích; báo cáo chi phí + bằng chứng dọn dẹp; báo cáo cuối, video, khai báo AI; worklog |
 
-Câu hỏi "Có dùng AI không?" trả lời nhất quán với `AI_USAGE_DECLARATION.md` và worklog. Nếu có dùng (kể cả để soạn tài liệu), chọn Có và điền đủ 5 ô cho từng công cụ trên hệ thống.
+Câu hỏi "Có dùng AI không?" trả lời nhất quán với `10-AI_USAGE_DECLARATION.md` và worklog. Nếu có dùng (kể cả để soạn tài liệu), chọn Có và điền đủ 5 ô cho từng công cụ trên hệ thống.

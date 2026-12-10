@@ -2,7 +2,7 @@
 
 Mốc theo hệ thống: bắt đầu 04/12/2026; mốc nộp báo cáo tuần lúc 15:00 các ngày 11/12, 18/12, 25/12 và 01/01/2027 (đều là thứ Sáu); phản biện 04/01/2027 (23:10); hội đồng 12/01/2027 (23:10).
 
-Kế hoạch xếp mỗi sinh viên đúng 8 giờ mỗi tuần (tổng 16 giờ công mỗi tuần); chi tiết ở [TASK_BREAKDOWN.md](TASK_BREAKDOWN.md). Worklog ghi giờ thực tế, mỗi người tối thiểu 8 giờ.
+Kế hoạch xếp mỗi sinh viên đúng 8 giờ mỗi tuần (tổng 16 giờ công mỗi tuần); chi tiết ở [04-TASK_BREAKDOWN.md](04-TASK_BREAKDOWN.md). Worklog ghi giờ thực tế, mỗi người tối thiểu 8 giờ.
 
 | Tuần | Mốc báo cáo | Mục tiêu | Gate (điều kiện để qua tuần) |
 |---|---|---|---|
