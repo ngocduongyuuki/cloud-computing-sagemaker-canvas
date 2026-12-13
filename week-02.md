@@ -2,7 +2,14 @@
 
 - **Tuần:** 2 (từ 11/12 đến 18/12/2026 — hạn nộp 18/12/2026 15:00)
 - **Nhóm:** Dương Thị Như Ngọc (`24110038` — Vai trò A) & Nguyễn Thị Thuý Vân (`24110065` — Vai trò B)
-- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](docs/04-TASK_BREAKDOWN.md)
+- **Repo GitHub:** https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas
+- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/blob/main/docs/04-TASK_BREAKDOWN.md)
+- **Thư mục minh chứng:** [evidence/Evidence_W2/](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/tree/main/evidence/Evidence_W2)
+
+## Checklist tồn đọng Tuần 1 (hoàn tất trước khi chạy W2-01 và W2-06)
+
+- [ ] **W1-04:** Chốt bài toán & dataset công khai (ghi nguồn, giấy phép, cột mục tiêu), chạy `scripts/split_dataset.py` tách `train.csv` và `test.csv` (seed cố định `42`, stratified split), lưu ảnh kết quả vào `evidence/Evidence_W2/`.
+- [ ] **W1-07:** Tạo S3 bucket ở `us-east-1` bằng `infra/s3-bucket.yaml` (hoặc S3 Console nếu CloudFormation bị giới hạn quyền Lab) đủ 4 cờ Block Public Access, mã hoá SSE-S3 (`AES256`), gắn tag `Project=sagemaker-canvas-ml`, `Owner=<MSSV>` và upload `train.csv`, `test.csv`.
 
 <!-- Gợi ý Task ID tuần 2 theo docs/04-TASK_BREAKDOWN.md:
 - Ngọc (A) dẫn: W2-01 (Import train.csv vào Canvas), W2-02 (Quick build), W2-05 (Batch prediction trên test.csv)
@@ -40,9 +47,17 @@
 
 ## Phiên AWS trong tuần
 
-| Thành viên | Ngày/giờ bắt đầu–kết thúc | Region | Làm gì | Ngân sách còn lại / chi phí hiển thị (kèm thời điểm) | Đã log out Canvas? Đã dọn gì? Còn gì chạy? |
-|---|---|---|---|---|---|
-| | | | | | |
+### Phiên AWS — Dương Thị Như Ngọc (`24110038`)
+
+| Ngày/giờ bắt đầu–kết thúc | Region | Làm gì (kèm Task ID) | Ngân sách còn lại / chi phí hiển thị (kèm thời điểm) | Đã log out Canvas / tắt Studio? Đã dọn gì? Còn gì chạy? |
+|---|---|---|---|---|
+| | | | | |
+
+### Phiên AWS — Nguyễn Thị Thuý Vân (`24110065`)
+
+| Ngày/giờ bắt đầu–kết thúc | Region | Làm gì (kèm Task ID) | Ngân sách còn lại / chi phí hiển thị (kèm thời điểm) | Đã log out Canvas / tắt Studio? Đã dọn gì? Còn gì chạy? |
+|---|---|---|---|---|
+| | | | | |
 
 ## Blocker và kế hoạch tuần sau (chung)
 

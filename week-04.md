@@ -2,7 +2,8 @@
 
 - **Tuần:** 4 (từ 25/12/2026 đến 01/01/2027 — hạn nộp 01/01/2027 15:00)
 - **Nhóm:** Dương Thị Như Ngọc (`24110038` — Vai trò A) & Nguyễn Thị Thuý Vân (`24110065` — Vai trò B)
-- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](docs/04-TASK_BREAKDOWN.md)
+- **Repo GitHub:** https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas
+- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/blob/main/docs/04-TASK_BREAKDOWN.md)
 
 <!-- Gợi ý Task ID tuần 4 theo docs/04-TASK_BREAKDOWN.md:
 - Ngọc (A) dẫn: W4-03 (Cleanup và bằng chứng), W4-07 (Rà repo, đóng gói thư mục nộp, nộp báo cáo tuần 4)

@@ -32,5 +32,6 @@ python scripts/split_dataset.py --input raw/dataset.csv --target Target --test-s
 Kết quả tạo trong thư mục đích:
 
 - `train.csv`: tập huấn luyện (đưa lên S3 để import vào Canvas và đọc từ Studio).
-- `test.csv`: tập kiểm tra (dùng chung cho Batch prediction của Canvas và model trong notebook).
-- `split_report.json`: thống kê số dòng/cột, phân bố lớp, số giá trị thiếu theo cột, seed và tên file gốc (không chứa nội dung dữ liệu).
+- `test.csv`: tập kiểm tra có cột mục tiêu (dùng để đánh giá model trong notebook và đối chiếu kết quả Batch prediction của Canvas).
+- `test_features.csv`: bản `test.csv` đã bỏ cột mục tiêu (cùng thứ tự dòng, dùng khi Batch prediction yêu cầu file đầu vào không chứa nhãn).
+- `split_report.json`: thống kê số dòng/cột, số lượng và tỷ lệ lớp (%), số dòng thiếu target bị loại (nếu có), kiểm tra không trùng lặp index, số giá trị thiếu theo cột, seed và tên file gốc (không chứa nội dung dữ liệu).

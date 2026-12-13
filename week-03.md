@@ -2,7 +2,8 @@
 
 - **Tuần:** 3 (từ 18/12 đến 25/12/2026 — hạn nộp 25/12/2026 15:00)
 - **Nhóm:** Dương Thị Như Ngọc (`24110038` — Vai trò A) & Nguyễn Thị Thuý Vân (`24110065` — Vai trò B)
-- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](docs/04-TASK_BREAKDOWN.md)
+- **Repo GitHub:** https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas
+- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/blob/main/docs/04-TASK_BREAKDOWN.md)
 
 <!-- Gợi ý Task ID tuần 3 theo docs/04-TASK_BREAKDOWN.md:
 - Ngọc (A) dẫn: W3-03 (Bảo mật: S3, quyền, rà repo), W3-05 (Tự động hoá: CloudFormation S3 & tag, script, README)

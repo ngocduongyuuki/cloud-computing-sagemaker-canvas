@@ -37,10 +37,17 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def class_distribution(series: pd.Series) -> dict[str, int]:
-    """Đếm số lượng mẫu theo từng lớp của cột mục tiêu."""
+def class_distribution(series: pd.Series) -> dict[str, dict[str, float | int]]:
+    """Đếm số lượng và tỷ lệ phần trăm mẫu theo từng lớp của cột mục tiêu."""
+    total = len(series)
     counts = series.value_counts(dropna=False)
-    return {str(label): int(count) for label, count in counts.items()}
+    return {
+        str(label): {
+            "count": int(count),
+            "ratio_pct": round((int(count) / total) * 100.0, 2) if total > 0 else 0.0,
+        }
+        for label, count in counts.items()
+    }
 
 
 def main() -> int:
@@ -71,6 +78,15 @@ def main() -> int:
         print("Lỗi: --test-size phải nằm trong khoảng (0, 1).", file=sys.stderr)
         return 1
 
+    # Loại bỏ các dòng thiếu nhãn mục tiêu trước khi tách để tránh lỗi stratify và sai lệch đánh giá.
+    missing_target_rows = int(df[args.target].isna().sum())
+    if missing_target_rows > 0:
+        print(
+            f"Cảnh báo: loại bỏ {missing_target_rows} dòng thiếu giá trị ở cột mục tiêu '{args.target}'.",
+            file=sys.stderr,
+        )
+        df = df.dropna(subset=[args.target]).reset_index(drop=True)
+
     # Thử tách phân tầng (stratify) theo cột mục tiêu; nếu không hợp lệ thì tách thường và cảnh báo.
     stratify_col = df[args.target]
     used_stratify = True
@@ -95,15 +111,24 @@ def main() -> int:
             stratify=None,
         )
 
+    # Xác minh không trùng lặp chỉ số giữa tập train và tập test (chống data leakage).
+    overlap_indices = train_df.index.intersection(test_df.index)
+    if len(overlap_indices) > 0:
+        print("Lỗi: phát hiện trùng lặp chỉ số giữa train và test.", file=sys.stderr)
+        return 1
+
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     train_path = output_dir / "train.csv"
     test_path = output_dir / "test.csv"
+    test_features_path = output_dir / "test_features.csv"
     report_path = output_dir / "split_report.json"
 
     train_df.to_csv(train_path, index=False)
     test_df.to_csv(test_path, index=False)
+    # Xuất thêm bản test bỏ cột mục tiêu để dùng cho Batch prediction nếu cần đầu vào không có nhãn.
+    test_df.drop(columns=[args.target]).to_csv(test_features_path, index=False)
 
     # Chỉ ghi thống kê tổng hợp vào split_report.json, không ghi nội dung dữ liệu.
     missing_by_col = {str(col): int(df[col].isna().sum()) for col in df.columns}
@@ -113,6 +138,8 @@ def main() -> int:
         "test_size": args.test_size,
         "seed": args.seed,
         "stratified": used_stratify,
+        "dropped_missing_target_rows": missing_target_rows,
+        "index_overlap_count": int(len(overlap_indices)),
         "input_shape": {"rows": int(df.shape[0]), "columns": int(df.shape[1])},
         "train_shape": {"rows": int(train_df.shape[0]), "columns": int(train_df.shape[1])},
         "test_shape": {"rows": int(test_df.shape[0]), "columns": int(test_df.shape[1])},
@@ -124,7 +151,10 @@ def main() -> int:
     with report_path.open("w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
-    print(f"Đã tách thành công: {train_path} ({len(train_df)} dòng), {test_path} ({len(test_df)} dòng).")
+    print(
+        f"Đã tách thành công: {train_path} ({len(train_df)} dòng), "
+        f"{test_path} ({len(test_df)} dòng), {test_features_path} (không cột nhãn)."
+    )
     print(f"Đã ghi báo cáo: {report_path}")
     return 0
 

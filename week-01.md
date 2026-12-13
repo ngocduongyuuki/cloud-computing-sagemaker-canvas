@@ -2,9 +2,10 @@
 
 - **Tuần:** 1 (từ 04/12 đến 11/12/2026 — hạn nộp 11/12/2026 15:00)
 - **Nhóm:** Dương Thị Như Ngọc (`24110038` — Vai trò A) & Nguyễn Thị Thuý Vân (`24110065` — Vai trò B)
-- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](docs/04-TASK_BREAKDOWN.md)
+- **Repo GitHub:** https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas
+- **Phân công chi tiết:** xem [docs/04-TASK_BREAKDOWN.md](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/blob/main/docs/04-TASK_BREAKDOWN.md)
 
- Ghi đúng giờ thật, minh chứng thật, lỗi gặp và cách xử lý. Mỗi thành viên cần tối thiểu 8,0 giờ/tuần.
+> Ghi đúng giờ thật, minh chứng thật, lỗi gặp và cách xử lý. Mỗi thành viên cần tối thiểu 8,0 giờ/tuần.
 
 ---
 
@@ -13,7 +14,7 @@
 | Ngày | Công việc đã làm (kèm Task ID) | Giờ | Dịch vụ / tài nguyên AWS | Minh chứng (file / link / commit) | Vấn đề gặp & cách xử lý |
 |---|---|---:|---|---|---|
 | 09/12 | W1-01: Đọc đề và rubric, chốt phân công nhóm, tạo repo GitHub, khởi tạo bộ tài liệu khung ban đầu (`README.md`, `PROJECT_REQUIREMENTS`, `RUBRIC_SELF_CHECK`, `ROADMAP`, `TASK_BREAKDOWN`, `AWS_LAB_RULES`, `KIEN_THUC_NEN`, `WORKLOG_TEMPLATE`, `AI_USAGE_DECLARATION`) | 150p | Git, GitHub | [commit `bbda0df`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/bbda0df) | Tài liệu khung nhiều mục cần đồng bộ giữa đề tài và rubric → chia thành từng file chuyên biệt trong `docs/` để dễ theo dõi. |
-| 09/12 | W1-01, W1-09: Soạn đề mục công việc tuần 1, thiết lập mẫu báo cáo tuần (`09-BAO_CAO_TUAN_TEMPLATE.md`) và các mốc deadline 4 tuần | 90p | Git, GitHub | [commit `615dc00`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/615dc00) |  |
+| 09/12 | W1-01, W1-09: Soạn đề mục công việc tuần 1, thiết lập mẫu báo cáo tuần (`09-BAO_CAO_TUAN_TEMPLATE.md`) và các mốc deadline 4 tuần | 90p | Git, GitHub | [commit `615dc00`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/615dc00) | Không có vấn đề gì. |
 | 10/12 | W1-01: Rà soát cấu trúc repo, dọn dẹp các file không sử dụng (`AGENTS.md`, `docs/GIAO_VIEC_VAN_TUAN_1.md`) và đính kèm sơ đồ kiến trúc vào tài liệu | 60p | Git, GitHub | [commit `5a5cbc1`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/5a5cbc1), [`ae0740d`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/ae0740d), [`31d8ed5`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/31d8ed5) | Có một số file nháp thừa dễ gây nhầm lẫn → đã xoá và gắn sơ đồ vào `README.md` và bảng dịch vụ. |
 | 10/12 | W1-02, W1-09: Cập nhật quy tắc AWS Learner Lab (`02-AWS_LAB_RULES.md`), chỉnh sửa tài liệu kiến thức nền (`07-KIEN_THUC_NEN.md`) và làm rõ hướng dẫn khai báo AI (`10-AI_USAGE_DECLARATION.md`) | 120p | Git, GitHub | [commit `e2a79c7`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/e2a79c7), [`a8f0bb7`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/a8f0bb7), [`810238c`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/810238c) | Cần nhấn mạnh quy tắc không lộ Account ID, credentials và yêu cầu tự kiểm tra lại kết quả AI. |
 | 10/12 | W1-03, W1-04, W1-05: Cập nhật `03-ROADMAP.md`, `04-TASK_BREAKDOWN.md`, quy tắc hệ thống; soạn kế hoạch gắn tag (`05-TAG_PLAN.md`), template CloudFormation (`infra/s3-bucket.yaml`) và script tách dữ liệu (`scripts/split_dataset.py`) | 120p | Git, GitHub, CloudFormation (template), Python | [commit `ce21d81`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/commit/ce21d81); [`infra/s3-bucket.yaml`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/blob/main/infra/s3-bucket.yaml), [`scripts/split_dataset.py`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/blob/main/scripts/split_dataset.py), [`docs/05-TAG_PLAN.md`](https://github.com/ngocduongyuuki/cloud-computing-sagemaker-canvas/blob/main/docs/05-TAG_PLAN.md) | Thiết kế sẵn template S3 bật Block Public Access, SSE-S3 và tag `Project`/`Owner` để tuần sau triển khai và kiểm tra trên Lab. |
@@ -24,7 +25,7 @@
 
 | Công cụ | Phiên bản/model | Dùng cho việc gì (Task ID) | Prompt đã dùng | Bạn tự kiểm tra, sửa, hiểu thế nào |
 |---|---|---|---|---|
-| `<điền: công cụ AI>` | `<điền: phiên bản/model>` | `<điền: Task ID>` | `<điền: prompt đã dùng>` | `<điền: đã kiểm tra, sửa và hiểu thế nào>` |
+| Claude (claude.ai) | Claude Sonnet 5.5 | W1-01, W1-03, W1-04, W1-09: Khởi tạo các file tài liệu khung ban đầu (`README.md`, `docs/*`, `infra/s3-bucket.yaml`, `scripts/split_dataset.py`) | Yêu cầu khởi tạo các file tài liệu khung ban đầu cho đồ án | Đã đọc lại, xoá các file nháp thừa (`AGENTS.md`, `docs/GIAO_VIEC_VAN_TUAN_1.md`), cập nhật quy tắc Lab, kiến thức nền, roadmap, task breakdown và làm rõ hướng dẫn khai báo AI qua các commit `5a5cbc1`, `ae0740d`, `31d8ed5`, `e2a79c7`, `a8f0bb7`, `810238c`, `ce21d81`. |
 
 ### Phiên AWS trong tuần (Ngọc)
 
@@ -52,7 +53,7 @@
 
 | Công cụ | Phiên bản/model | Dùng cho việc gì (Task ID) | Prompt đã dùng | Bạn tự kiểm tra, sửa, hiểu thế nào |
 |---|---|---|---|---|
-| Claude (claude.ai) | `Sonet 5.5` | W1-01, W1-05, W1-06, W1-07, W1-08: Nháp khung repo (README, docs/*), bảng dịch vụ (`06-DICH_VU_VA_LY_DO.md`), sơ đồ kiến trúc v1, khung worklog | Yêu cầu soạn bản nháp bảng dịch vụ AWS (8 dịch vụ, 5 cột), bản nháp sơ đồ kiến trúc v1 (`.drawio`) và khung worklog theo yêu cầu đồ án  | `Kiểm tra dịch vụ mô hình, kiểm thử và xác định yêu cầu` |
+| Claude (claude.ai) | Claude Sonnet 5.5 | W1-01, W1-05, W1-06, W1-07, W1-08: Nháp khung repo (README, docs/*), bảng dịch vụ (`06-DICH_VU_VA_LY_DO.md`), sơ đồ kiến trúc v1, khung worklog | Yêu cầu soạn bản nháp bảng dịch vụ AWS (8 dịch vụ, 5 cột), bản nháp sơ đồ kiến trúc v1 (`.drawio`) và khung worklog theo yêu cầu đồ án | Kiểm tra dịch vụ mô hình, kiểm thử và xác định yêu cầu |
 | Gemini | `Hydrogen` | W1-02: Tóm tắt cấu trúc ghi chú kiến thức SageMaker Canvas | Yêu cầu tóm tắt cấu trúc ghi chú kiến thức về Amazon SageMaker Canvas, các giới hạn dữ liệu và chế độ build  | Tự đọc và đối chiếu từng con số (số dòng, số cột, ngưỡng dung lượng 5 GB/30 GB) với tài liệu gốc `canvas-build-model.html` của AWS, sửa lại nguồn trích dẫn cho chính xác. |
 | Gemini | `Hydrogen` | W1-06, W1-08: Xử lý lỗi 502 Bad Gateway khi log out Canvas và quy cách che ảnh bằng chứng | Hỏi hướng xử lý khi bấm Log out SageMaker Canvas bị lỗi 502 Bad Gateway trong Learner Lab và cách che thông tin nhạy cảm trên ảnh minh chứng  | Vào User profile xóa thủ công app Canvas sau khi gặp lỗi 502 Bad Gateway để tránh tốn ngân sách, và tô đen che ảnh có chứa Account ID trước khi đưa vào repo. |
 
