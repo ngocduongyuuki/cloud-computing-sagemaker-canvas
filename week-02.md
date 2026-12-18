@@ -8,7 +8,7 @@
 
 ## Checklist tồn đọng Tuần 1 (hoàn tất trước khi chạy W2-01 và W2-06)
 
-- [ ] **W1-04:** Chốt bài toán & dataset công khai (ghi nguồn, giấy phép, cột mục tiêu), chạy `scripts/split_dataset.py` tách `train.csv` và `test.csv` (seed cố định `42`, stratified split), lưu ảnh kết quả vào `evidence/Evidence_W2/`.
+- [x] **W1-04:** Chốt bài toán & dataset công khai (ghi nguồn, giấy phép, cột mục tiêu), chạy `scripts/split_dataset.py` tách `train.csv` và `test.csv` (seed cố định `42`, stratified split), lưu ảnh kết quả vào `evidence/Evidence_W2/` (`01-w1-04-split-dataset-output-redacted.png`, `01-w1-04-split-check.txt`).
 - [ ] **W1-07:** Tạo S3 bucket ở `us-east-1` bằng `infra/s3-bucket.yaml` (hoặc S3 Console nếu CloudFormation bị giới hạn quyền Lab) đủ 4 cờ Block Public Access, mã hoá SSE-S3 (`AES256`), gắn tag `Project=sagemaker-canvas-ml`, `Owner=<MSSV>` và upload `train.csv`, `test.csv`.
 
 <!-- Gợi ý Task ID tuần 2 theo docs/04-TASK_BREAKDOWN.md:

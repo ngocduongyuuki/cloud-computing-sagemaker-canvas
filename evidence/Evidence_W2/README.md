@@ -9,7 +9,7 @@ Thư mục lưu ảnh minh chứng công khai cho các phần tồn đọng Tu�
 - Không đính kèm file `.zip`/`.pdf` vào khung báo cáo trên website; gắn link trực tiếp tới từng ảnh trong `evidence/Evidence_W2/` vào `week-02.md`.
 
 ## Checklist ảnh cần chụp trong Tuần 2
-- [ ] `01-w1-04-split-dataset-output-redacted.png` — Kết quả chạy `scripts/split_dataset.py` và nội dung `split_report.json` (số dòng, số cột, tỷ lệ lớp, seed `42`).
+- [x] `01-w1-04-split-dataset-output-redacted.png` — Kết quả chạy `scripts/split_dataset.py` và nội dung `split_report.json` (số dòng, số cột, tỷ lệ lớp, seed `42`). (Kèm log kiểm tra: `01-w1-04-split-check.txt`)
 - [ ] `02-w1-07-s3-bucket-security-tags-redacted.png` — S3 bucket tạo mới ở `us-east-1` (bật đủ 4 cờ Block Public Access, mã hoá SSE-S3 `AES256`, tag `Project=sagemaker-canvas-ml` và `Owner=<MSSV>`).
 - [ ] `03-w1-07-s3-upload-train-test-redacted.png` — File `train.csv` và `test.csv` đã upload lên S3 bucket.
 - [ ] `04-w2-01-canvas-import-dataset-redacted.png` — Import `train.csv` vào SageMaker Canvas, màn hình thống kê cột và chọn cột mục tiêu.

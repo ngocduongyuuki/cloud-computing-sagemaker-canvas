@@ -1,0 +1,7 @@
+=== W1-04 LOCAL SPLIT CHECK ===
+split_report.json input_file: WA_Fn-UseC_-Telco-Customer-Churn.csv
+target_column: Churn | test_size: 0.2 | seed: 42 | stratified: True
+train.csv: 5634 rows x 21 cols | Churn={'No': 4139, 'Yes': 1495} | blank TotalCharges=8
+test.csv: 1409 rows x 21 cols | Churn={'No': 1035, 'Yes': 374} | blank TotalCharges=3
+test_features.csv: 1409 rows x 20 cols | has Churn=False
+customerID overlap (train vs test): 0
