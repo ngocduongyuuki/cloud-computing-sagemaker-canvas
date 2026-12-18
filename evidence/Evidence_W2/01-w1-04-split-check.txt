@@ -1,0 +1,16 @@
+=== W1-04 SPLIT & DATA QUALITY CHECK (READ-ONLY ON EXISTING data/*.csv) ===
+Input file: WA_Fn-UseC_-Telco-Customer-Churn.csv
+Target column: Churn
+Test size: 0.2 | Seed: 42 | Stratified: True
+Dropped missing target rows: 0
+Train/Test index overlap count: 0
+Input shape (raw): 7043 rows x 21 columns
+Train shape (data/train.csv): 5634 rows x 21 columns
+Test shape (data/test.csv): 1409 rows x 21 columns
+Test features shape (data/test_features.csv): 1409 rows x 20 columns (Churn excluded: True)
+Train Churn distribution: {'No': {'count': 4139, 'ratio_pct': 73.46}, 'Yes': {'count': 1495, 'ratio_pct': 26.54}}
+Test Churn distribution: {'No': {'count': 1035, 'ratio_pct': 73.46}, 'Yes': {'count': 374, 'ratio_pct': 26.54}}
+Whitespace-only values in raw CSV: {'TotalCharges': 11}
+Whitespace-only values in data/train.csv: {'TotalCharges': 8}
+Whitespace-only values in data/test.csv: {'TotalCharges': 3}
+Note: TotalCharges blank strings (' ') must be coerced via pd.to_numeric(..., errors='coerce') before imputation; customerID must be excluded from features.

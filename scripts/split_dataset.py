@@ -50,6 +50,19 @@ def class_distribution(series: pd.Series) -> dict[str, dict[str, float | int]]:
     }
 
 
+def count_whitespace_only(df: pd.DataFrame) -> dict[str, int]:
+    """Đếm số giá trị không phải NaN nhưng chỉ gồm khoảng trắng theo từng cột."""
+    counts: dict[str, int] = {}
+    for col in df.columns:
+        series = df[col]
+        if pd.api.types.is_string_dtype(series) or series.dtype == object:
+            non_null = series.dropna().astype(str)
+            counts[str(col)] = int((non_null.str.strip() == "").sum())
+        else:
+            counts[str(col)] = 0
+    return counts
+
+
 def main() -> int:
     """Thực thi tách dữ liệu và ghi báo cáo thống kê."""
     args = parse_args()
@@ -132,6 +145,14 @@ def main() -> int:
 
     # Chỉ ghi thống kê tổng hợp vào split_report.json, không ghi nội dung dữ liệu.
     missing_by_col = {str(col): int(df[col].isna().sum()) for col in df.columns}
+    whitespace_only_by_col = count_whitespace_only(df)
+    whitespace_cols = {k: v for k, v in whitespace_only_by_col.items() if v > 0}
+    if whitespace_cols:
+        print(
+            f"Cảnh báo: phát hiện giá trị chỉ gồm khoảng trắng: {whitespace_cols}",
+            file=sys.stderr,
+        )
+
     report = {
         "input_file": input_path.name,
         "target_column": args.target,
@@ -146,6 +167,7 @@ def main() -> int:
         "train_class_distribution": class_distribution(train_df[args.target]),
         "test_class_distribution": class_distribution(test_df[args.target]),
         "missing_values_by_column": missing_by_col,
+        "whitespace_only_by_column": whitespace_only_by_col,
     }
 
     with report_path.open("w", encoding="utf-8") as f:

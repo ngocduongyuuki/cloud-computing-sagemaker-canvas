@@ -1,4 +1,4 @@
-# Kế hoạch gắn tag (Tag Plan) (Bản mẫu chưa sửa)
+# Kế hoạch gắn tag (Tag Plan)
 
 Dùng để gắn tag thống nhất trên các tài nguyên AWS của đồ án (task W1-03), phục vụ quản lý và theo dõi chi phí.
 

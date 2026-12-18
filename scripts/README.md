@@ -4,7 +4,9 @@ Bản nháp do AI hỗ trợ soạn. Sinh viên phải đọc, hiểu và chỉn
 
 Script `split_dataset.py` tách một file CSV gốc thành `train.csv` và `test.csv` trước khi đưa vào SageMaker Canvas, giúp Canvas và notebook tự viết đánh giá trên cùng một tập kiểm tra.
 
-## Cài đặt thư viện
+## Yêu cầu môi trường & cài đặt thư viện
+
+- **Yêu cầu:** Python ≥ 3.10 (script sử dụng cú pháp type hint `float | int` của Python 3.10+).
 
 ```bash
 pip install -r scripts/requirements.txt
@@ -34,4 +36,4 @@ Kết quả tạo trong thư mục đích:
 - `train.csv`: tập huấn luyện (đưa lên S3 để import vào Canvas và đọc từ Studio).
 - `test.csv`: tập kiểm tra có cột mục tiêu (dùng để đánh giá model trong notebook và đối chiếu kết quả Batch prediction của Canvas).
 - `test_features.csv`: bản `test.csv` đã bỏ cột mục tiêu (cùng thứ tự dòng, dùng khi Batch prediction yêu cầu file đầu vào không chứa nhãn).
-- `split_report.json`: thống kê số dòng/cột, số lượng và tỷ lệ lớp (%), số dòng thiếu target bị loại (nếu có), kiểm tra không trùng lặp index, số giá trị thiếu theo cột, seed và tên file gốc (không chứa nội dung dữ liệu).
+- `split_report.json`: thống kê số dòng/cột, số lượng và tỷ lệ lớp (%), số dòng thiếu target bị loại (nếu có), kiểm tra không trùng lặp index, số giá trị thiếu theo cột (`missing_values_by_column`), số ô chỉ gồm khoảng trắng (`whitespace_only_by_column`, ví dụ chuỗi `" "` ở cột `TotalCharges`), seed và tên file gốc (không chứa nội dung dữ liệu).

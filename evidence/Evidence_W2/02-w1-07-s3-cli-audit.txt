@@ -1,0 +1,87 @@
+=== W1-07 S3 CLI AUDIT & TEMPLATE VALIDATION (US-EAST-1) ===
+Timestamp: 2026-12-18 12:44:22 +0700
+
+--- aws --version (exit=0) ---
+aws-cli/2.44.1 Python/3.14.10 Windows/11 exe/AMD64
+
+--- aws sts get-caller-identity (exit=0) ---
+{
+    "UserId": "AROA5MVSD2J2XI2FA3WMN:user5668534=24110038@student.hcmute.edu.vn",
+    "Account": "920570286709",
+    "Arn": "arn:aws:sts::920570286709:assumed-role/voclabs/user5668534=24110038@student.hcmute.edu.vn"
+}
+
+--- aws s3api get-public-access-block (exit=0) ---
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+--- aws s3api get-bucket-encryption (exit=0) ---
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+
+--- aws s3api get-bucket-tagging (exit=0) ---
+{
+    "TagSet": [
+        {
+            "Key": "Project",
+            "Value": "sagemaker-canvas-ml"
+        },
+        {
+            "Key": "Owner",
+            "Value": "24110038"
+        }
+    ]
+}
+
+--- aws s3 ls s3://sagemaker-canvas-24110038-w2/data/ (exit=0) ---
+2026-12-17 20:39:21          0 
+2026-12-17 20:43:50     194674 test.csv
+2026-12-17 20:43:51     190067 test_features.csv
+2026-12-17 20:43:52     776827 train.csv
+
+--- aws cloudformation validate-template (CLI file://) (exit=252) ---
+aws: [ERROR]: An error occurred (ParamValidation): Error parsing parameter '--template-body': Unable to load paramfile (infra/s3-bucket.yaml), text contents could not be decoded.  If this is a binary file, please use the fileb:// prefix instead of the file:// prefix.
+
+--- boto3 cloudformation.validate_template (UTF-8) ---
+{
+    "Parameters": [
+        {
+            "ParameterKey": "BucketName",
+            "NoEcho": false,
+            "Description": "Globally unique name for the S3 bucket."
+        },
+        {
+            "ParameterKey": "ProjectTag",
+            "DefaultValue": "sagemaker-canvas-ml",
+            "NoEcho": false,
+            "Description": "Value for the Project tag."
+        },
+        {
+            "ParameterKey": "OwnerTag",
+            "NoEcho": false,
+            "Description": "Student ID of the bucket owner (e.g. 24110038 or 24110065)."
+        }
+    ],
+    "Description": "Create an S3 bucket with Block Public Access, SSE-S3 encryption, and Project/Owner tags for SageMaker Canvas lab."
+}

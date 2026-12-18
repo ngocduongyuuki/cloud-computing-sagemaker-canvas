@@ -1,10 +1,9 @@
-# Thư mục minh chứng (bản công khai)
+# Thư mục minh chứng
 
-Cấu trúc thư mục: `evidence/Evidence_W1/`, `evidence/Evidence_W2/`, `evidence/Evidence_W3/`, `evidence/Evidence_W4/`. Đặt tên ảnh theo nội dung (ví dụ: `01-vpc-us-east-1-redacted.png`, `w2-canvas-quick-build.png`)...
+Cấu trúc thư mục: `evidence/Evidence_W1/`, `evidence/Evidence_W2/`, `evidence/Evidence_W3/`, `evidence/Evidence_W4/`. Đặt tên ảnh theo nội dung (ví dụ: `03-w1-07-s3-upload-train-test.jpg`, `04-w2-01-canvas-import-dataset.png`)...
 
 ## Quy tắc
-- Mỗi ảnh nên thấy Region và giờ. Ảnh gốc (có Account ID, không cắt, không sửa) nộp riêng cho GVHD, không commit lên repo public.
-- Không đính kèm file `.zip` hay `.pdf` vào khung báo cáo trên website; toàn bộ nội dung báo cáo nhập trực tiếp dạng Markdown, ảnh minh chứng lưu trong `evidence/` trên GitHub rồi gắn link trực tiếp trong báo cáo.
-- Ảnh trong thư mục này là bản đã che Account ID, tên bucket thật, endpoint, URL có chữ ký, thông tin cá nhân bằng ô màu đặc. Không sửa số liệu/kết quả.
-- Không đưa credentials, token, file `.pem` vào đây.
-- Ghi tên ảnh vào cột "Minh chứng" của worklog để vấn đáp truy lại được.
+- Theo yêu cầu của rubric (*Account ID, Region and date/time must be visible. Do not crop or edit them*), **các ảnh từ Tuần 2 trở đi (`evidence/Evidence_W2/` trở đi) được lưu nguyên bản, không che hộp đen, không cắt (crop) hay chỉnh sửa**, để thấy rõ Account ID, Region, ngày/giờ, tên bucket và trạng thái. *(Các ảnh Tuần 1 trong `evidence/Evidence_W1/` trước đó tạm giữ nguyên hiện trạng hiện có.)*
+- **Tuyệt đối không** chụp màn hình hoặc lưu bất kỳ credentials, `aws_access_key_id`, `aws_secret_access_key`, `aws_session_token`, file `.pem`/`.ppk`, mật khẩu hoặc URL có chữ ký (presigned URL) vào thư mục này.
+- Trong khung nội dung Markdown của báo cáo tuần trên website, gắn link trực tiếp tới từng ảnh minh chứng trong `evidence/` trên GitHub (nếu cần nộp file đính kèm trên hệ thống thì chỉ đính kèm tệp ≤ 5MB đúng định dạng cho phép như `zip` hoặc `pdf`, không tải ảnh rời trực tiếp).
+- Ghi tên ảnh/log vào cột "Minh chứng" của worklog để vấn đáp truy lại được.

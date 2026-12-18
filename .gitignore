@@ -1,13 +1,18 @@
 # Không commit bí mật / dữ liệu nhạy cảm
 .env
+.env.*
 *.pem
 *.ppk
 .aws/
 credentials
 *.key
-# Dữ liệu dataset
+*.tfvars
+*.p12
+# Dữ liệu dataset & output cục bộ
 data/
 *.csv
+outputs_notebook/
+_raw_screenshots_local/
 # File tạm
 .DS_Store
 __pycache__/

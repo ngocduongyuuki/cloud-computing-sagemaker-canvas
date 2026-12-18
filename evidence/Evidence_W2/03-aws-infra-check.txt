@@ -1,0 +1,581 @@
+=== AWS INFRASTRUCTURE, CLOUDWATCH, COST EXPLORER & SAGEMAKER AUDIT (US-EAST-1) ===
+Timestamp: 2026-12-18 12:44:22 +0700
+
+--- aws sts get-caller-identity (exit=0) ---
+{
+    "UserId": "AROA5MVSD2J2XI2FA3WMN:user5668534=24110038@student.hcmute.edu.vn",
+    "Account": "920570286709",
+    "Arn": "arn:aws:sts::920570286709:assumed-role/voclabs/user5668534=24110038@student.hcmute.edu.vn"
+}
+
+--- aws ec2 describe-vpcs (default) (exit=0) ---
+{
+    "Vpcs": [
+        {
+            "OwnerId": "920570286709",
+            "InstanceTenancy": "default",
+            "CidrBlockAssociationSet": [
+                {
+                    "AssociationId": "vpc-cidr-assoc-06bf868f597203bcb",
+                    "CidrBlock": "172.31.0.0/16",
+                    "CidrBlockState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "IsDefault": true,
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "VpcId": "vpc-019932f0a7c16b4b9",
+            "State": "available",
+            "CidrBlock": "172.31.0.0/16",
+            "DhcpOptionsId": "dopt-0f3502c6014701771"
+        }
+    ]
+}
+
+--- aws ec2 describe-subnets (default VPC, us-east-1a/b/c) (exit=0) ---
+{
+    "Subnets": [
+        {
+            "AvailabilityZoneId": "use1-az1",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "920570286709",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "SubnetArn": "arn:aws:ec2:us-east-1:920570286709:subnet/subnet-07a53ffa9df3dc530",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-07a53ffa9df3dc530",
+            "State": "available",
+            "VpcId": "vpc-019932f0a7c16b4b9",
+            "CidrBlock": "172.31.0.0/20",
+            "AvailableIpAddressCount": 4091,
+            "AvailabilityZone": "us-east-1c",
+            "DefaultForAz": true,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "use1-az6",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "920570286709",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "SubnetArn": "arn:aws:ec2:us-east-1:920570286709:subnet/subnet-09917628b78c2fcab",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-09917628b78c2fcab",
+            "State": "available",
+            "VpcId": "vpc-019932f0a7c16b4b9",
+            "CidrBlock": "172.31.32.0/20",
+            "AvailableIpAddressCount": 4091,
+            "AvailabilityZone": "us-east-1b",
+            "DefaultForAz": true,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "use1-az4",
+            "MapCustomerOwnedIpOnLaunch": false,
+            "OwnerId": "920570286709",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "SubnetArn": "arn:aws:ec2:us-east-1:920570286709:subnet/subnet-049f4b007f8d0c9bc",
+            "EnableDns64": false,
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "BlockPublicAccessStates": {
+                "InternetGatewayBlockMode": "off"
+            },
+            "SubnetId": "subnet-049f4b007f8d0c9bc",
+            "State": "available",
+            "VpcId": "vpc-019932f0a7c16b4b9",
+            "CidrBlock": "172.31.16.0/20",
+            "AvailableIpAddressCount": 4091,
+            "AvailabilityZone": "us-east-1a",
+            "DefaultForAz": true,
+            "MapPublicIpOnLaunch": true
+        }
+    ]
+}
+
+--- aws iam get-role (LabRole) (exit=0) ---
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "LabRole",
+        "RoleId": "AROA5MVSD2J22JUJ7VCI2",
+        "Arn": "arn:aws:iam::920570286709:role/LabRole",
+        "CreateDate": "2026-12-17T13:16:58+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Principal": {
+                        "Service": [
+                            "lambda.amazonaws.com",
+                            "rekognition.amazonaws.com",
+                            "ecs-tasks.amazonaws.com",
+                            "sns.amazonaws.com",
+                            "databrew.amazonaws.com",
+                            "iotanalytics.amazonaws.com",
+                            "iotevents.amazonaws.com",
+                            "codecommit.amazonaws.com",
+                            "servicecatalog.amazonaws.com",
+                            "backup.amazonaws.com",
+                            "forecast.amazonaws.com",
+                            "dynamodb.amazonaws.com",
+                            "rds.amazonaws.com",
+                            "iot.amazonaws.com",
+                            "kinesisanalytics.amazonaws.com",
+                            "logs.amazonaws.com",
+                            "glue.amazonaws.com",
+                            "credentials.iot.amazonaws.com",
+                            "cloudtrail.amazonaws.com",
+                            "pipes.amazonaws.com",
+                            "firehose.amazonaws.com",
+                            "scheduler.amazonaws.com",
+                            "batch.amazonaws.com",
+                            "events.amazonaws.com",
+                            "states.amazonaws.com",
+                            "elasticbeanstalk.amazonaws.com",
+                            "athena.amazonaws.com",
+                            "kms.amazonaws.com",
+                            "ssm.amazonaws.com",
+                            "redshift.amazonaws.com",
+                            "secretsmanager.amazonaws.com",
+                            "sagemaker.amazonaws.com",
+                            "autoscaling.amazonaws.com",
+                            "resource-groups.amazonaws.com",
+                            "elasticmapreduce.amazonaws.com",
+                            "deepracer.amazonaws.com",
+                            "eks-fargate-pods.amazonaws.com",
+                            "cognito-idp.amazonaws.com",
+                            "codewhisperer.amazonaws.com",
+                            "ec2.amazonaws.com",
+                            "s3.amazonaws.com",
+                            "apigateway.amazonaws.com",
+                            "kinesis.amazonaws.com",
+                            "codedeploy.amazonaws.com",
+                            "sqs.amazonaws.com",
+                            "cloudformation.amazonaws.com",
+                            "ecs.amazonaws.com",
+                            "elasticfilesystem.amazonaws.com",
+                            "application-autoscaling.amazonaws.com",
+                            "ec2.application-autoscaling.amazonaws.com",
+                            "eks.amazonaws.com",
+                            "elasticloadbalancing.amazonaws.com"
+                        ],
+                        "AWS": "arn:aws:iam::920570286709:role/LabRole"
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        },
+        "Description": "",
+        "MaxSessionDuration": 3600,
+        "MaxSigninSessionDuration": 3600,
+        "Tags": [
+            {
+                "Key": "cloudlab",
+                "Value": "c240753a6036346l19194813t1w920570286709"
+            }
+        ],
+        "RoleLastUsed": {}
+    }
+}
+
+--- aws sagemaker list-domains (initial) (exit=0) ---
+{
+    "Domains": []
+}
+
+--- aws logs describe-log-groups (exit=0) ---
+{
+    "logGroups": [
+        {
+            "logGroupName": "/aws/lambda/RedshiftEventSubscription",
+            "creationTime": 1797513493369,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftEventSubscription:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftEventSubscription",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/lambda/RedshiftOverwatch",
+            "creationTime": 1797513496266,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftOverwatch:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftOverwatch",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/lambda/RoleCreationFunction",
+            "creationTime": 1797513446253,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RoleCreationFunction:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RoleCreationFunction",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        }
+    ]
+}
+
+--- aws ce get-cost-and-usage (2026-12-11..2026-12-18) (exit=0) ---
+{
+    "GroupDefinitions": [
+        {
+            "Type": "DIMENSION",
+            "Key": "SERVICE"
+        }
+    ],
+    "ResultsByTime": [
+        {
+            "TimePeriod": {
+                "Start": "2026-12-11",
+                "End": "2026-12-12"
+            },
+            "Total": {
+                "UnblendedCost": {
+                    "Amount": "0",
+                    "Unit": "USD"
+                }
+            },
+            "Groups": [],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-12",
+                "End": "2026-12-13"
+            },
+            "Total": {
+                "UnblendedCost": {
+                    "Amount": "0",
+                    "Unit": "USD"
+                }
+            },
+            "Groups": [],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-13",
+                "End": "2026-12-14"
+            },
+            "Total": {
+                "UnblendedCost": {
+                    "Amount": "0",
+                    "Unit": "USD"
+                }
+            },
+            "Groups": [],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-14",
+                "End": "2026-12-15"
+            },
+            "Total": {
+                "UnblendedCost": {
+                    "Amount": "0",
+                    "Unit": "USD"
+                }
+            },
+            "Groups": [],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-15",
+                "End": "2026-12-16"
+            },
+            "Total": {
+                "UnblendedCost": {
+                    "Amount": "0",
+                    "Unit": "USD"
+                }
+            },
+            "Groups": [],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-16",
+                "End": "2026-12-17"
+            },
+            "Total": {
+                "UnblendedCost": {
+                    "Amount": "0",
+                    "Unit": "USD"
+                }
+            },
+            "Groups": [],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-17",
+                "End": "2026-12-18"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "AWS CloudFormation"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Lambda"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                }
+            ],
+            "Estimated": true
+        }
+    ],
+    "DimensionValueAttributes": []
+}
+
+--- boto3 sagemaker.create_domain (myDomain-24110038) ---
+{
+    "DomainArn": "arn:aws:sagemaker:us-east-1:920570286709:domain/d-vvsnvltoxhkh",
+    "DomainId": "d-vvsnvltoxhkh",
+    "Url": "https://d-vvsnvltoxhkh.studio.us-east-1.sagemaker.aws"
+}
+
+--- boto3 sagemaker.describe_domain (immediate) ---
+{
+    "DomainArn": "arn:aws:sagemaker:us-east-1:920570286709:domain/d-vvsnvltoxhkh",
+    "DomainId": "d-vvsnvltoxhkh",
+    "DomainName": "myDomain-24110038",
+    "Status": "Pending",
+    "CreationTime": "2026-12-18 12:44:47.587000+07:00",
+    "LastModifiedTime": "2026-12-18 12:44:47.695000+07:00",
+    "AuthMode": "IAM",
+    "DefaultUserSettings": {
+        "ExecutionRole": "arn:aws:iam::920570286709:role/LabRole",
+        "DefaultLandingUri": "studio::",
+        "StudioWebPortal": "ENABLED",
+        "StudioWebPortalSettings": {
+            "ExecutionRoleSessionNameMode": "USER_IDENTITY"
+        },
+        "AutoMountHomeEFS": "Enabled"
+    },
+    "AppNetworkAccessType": "PublicInternetOnly",
+    "SubnetIds": [
+        "subnet-049f4b007f8d0c9bc",
+        "subnet-09917628b78c2fcab",
+        "subnet-07a53ffa9df3dc530"
+    ],
+    "Url": "https://d-vvsnvltoxhkh.studio.us-east-1.sagemaker.aws",
+    "VpcId": "vpc-019932f0a7c16b4b9"
+}
+
+
+--- boto3 sagemaker.describe_domain (2026-12-18 12:47:28 +0700) ---
+{
+    "DomainArn": "arn:aws:sagemaker:us-east-1:920570286709:domain/d-vvsnvltoxhkh",
+    "DomainId": "d-vvsnvltoxhkh",
+    "DomainName": "myDomain-24110038",
+    "Status": "Pending",
+    "CreationTime": "2026-12-18 12:44:47.587000+07:00",
+    "LastModifiedTime": "2026-12-18 12:44:47.695000+07:00",
+    "AuthMode": "IAM",
+    "DefaultUserSettings": {
+        "ExecutionRole": "arn:aws:iam::920570286709:role/LabRole",
+        "DefaultLandingUri": "studio::",
+        "StudioWebPortal": "ENABLED",
+        "StudioWebPortalSettings": {
+            "ExecutionRoleSessionNameMode": "USER_IDENTITY"
+        },
+        "AutoMountHomeEFS": "Enabled"
+    },
+    "AppNetworkAccessType": "PublicInternetOnly",
+    "SubnetIds": [
+        "subnet-049f4b007f8d0c9bc",
+        "subnet-09917628b78c2fcab",
+        "subnet-07a53ffa9df3dc530"
+    ],
+    "Url": "https://d-vvsnvltoxhkh.studio.us-east-1.sagemaker.aws",
+    "VpcId": "vpc-019932f0a7c16b4b9"
+}
+
+
+--- boto3 sagemaker.describe_domain (2026-12-18 12:49:56 +0700) ---
+{
+    "DomainArn": "arn:aws:sagemaker:us-east-1:920570286709:domain/d-vvsnvltoxhkh",
+    "DomainId": "d-vvsnvltoxhkh",
+    "DomainName": "myDomain-24110038",
+    "HomeEfsFileSystemId": "fs-04e8119a5e6c969eb",
+    "Status": "InService",
+    "CreationTime": "2026-12-18 12:44:47.587000+07:00",
+    "LastModifiedTime": "2026-12-18 12:49:58.771000+07:00",
+    "AuthMode": "IAM",
+    "DefaultUserSettings": {
+        "ExecutionRole": "arn:aws:iam::920570286709:role/LabRole",
+        "DefaultLandingUri": "studio::",
+        "StudioWebPortal": "ENABLED",
+        "StudioWebPortalSettings": {
+            "ExecutionRoleSessionNameMode": "USER_IDENTITY"
+        },
+        "AutoMountHomeEFS": "Enabled"
+    },
+    "AppNetworkAccessType": "PublicInternetOnly",
+    "SubnetIds": [
+        "subnet-049f4b007f8d0c9bc",
+        "subnet-09917628b78c2fcab",
+        "subnet-07a53ffa9df3dc530"
+    ],
+    "Url": "https://d-vvsnvltoxhkh.studio.us-east-1.sagemaker.aws",
+    "VpcId": "vpc-019932f0a7c16b4b9"
+}
+
+--- boto3 sagemaker.create_user_profile (user-24110038) ---
+{
+    "UserProfileArn": "arn:aws:sagemaker:us-east-1:920570286709:user-profile/d-vvsnvltoxhkh/user-24110038"
+}
+
+--- boto3 sagemaker.describe_user_profile (immediate) ---
+{
+    "DomainId": "d-vvsnvltoxhkh",
+    "UserProfileArn": "arn:aws:sagemaker:us-east-1:920570286709:user-profile/d-vvsnvltoxhkh/user-24110038",
+    "UserProfileName": "user-24110038",
+    "Status": "Pending",
+    "LastModifiedTime": "2026-12-18 12:49:59.220000+07:00",
+    "CreationTime": "2026-12-18 12:49:59.165000+07:00",
+    "UserSettings": {
+        "ExecutionRole": "arn:aws:iam::920570286709:role/LabRole",
+        "AutoMountHomeEFS": "DefaultAsDomain"
+    }
+}
+
+--- boto3 sagemaker.list_apps ---
+{
+    "Apps": []
+}
+
+
+--- boto3 sagemaker.describe_user_profile (2026-12-18 12:51:30 +0700) ---
+{
+    "DomainId": "d-vvsnvltoxhkh",
+    "UserProfileArn": "arn:aws:sagemaker:us-east-1:920570286709:user-profile/d-vvsnvltoxhkh/user-24110038",
+    "UserProfileName": "user-24110038",
+    "HomeEfsFileSystemUid": "200005",
+    "Status": "InService",
+    "LastModifiedTime": "2026-12-18 12:50:02.274000+07:00",
+    "CreationTime": "2026-12-18 12:49:59.165000+07:00",
+    "UserSettings": {
+        "ExecutionRole": "arn:aws:iam::920570286709:role/LabRole",
+        "AutoMountHomeEFS": "DefaultAsDomain"
+    }
+}
+
+--- aws sagemaker list-apps (exit=0, 2026-12-18 12:51:30 +0700) ---
+{
+    "Apps": []
+}
+
+--- aws sagemaker list-apps (post Canvas logout check, 2026-12-18 13:49:34 +07:00) ---
+{
+    "Apps": [
+        {
+            "DomainId": "d-vvsnvltoxhkh",
+            "UserProfileName": "user-24110038",
+            "AppType": "Canvas",
+            "AppName": "default",
+            "Status": "Deleted",
+            "CreationTime": "2026-12-18T13:27:45.319000+07:00",
+            "ResourceSpec": {
+                "SageMakerImageArn": "arn:aws:ecr:us-east-1:887303276442:repository/looseleaf-canvas-environment-1.0",
+                "InstanceType": "system"
+            }
+        }
+    ]
+}
