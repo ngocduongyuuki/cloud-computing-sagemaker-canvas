@@ -7,6 +7,7 @@ Thư mục lưu ảnh chụp màn hình và log CLI minh chứng cho các phần
 - **Tuyệt đối không** chụp màn hình hoặc lưu bất kỳ credentials, `aws_access_key_id`, `aws_secret_access_key`, `aws_session_token`, file `.pem`/`.ppk`, mật khẩu hoặc presigned URL vào thư mục này.
 - Gắn link trực tiếp tới từng ảnh/log trong `evidence/Evidence_W2/` vào `week-02.md`.
 
+<<<<<<< HEAD
 ## Checklist ảnh & log minh chứng trong Tuần 2
 - [x] `01-w1-04-split-check.txt` — Log kiểm tra `split_report.json` và chất lượng dữ liệu (7.043 dòng gốc, tách 5.634/1.409 với seed `42`, 11 dòng `" "` ở `TotalCharges`). *(Chưa chụp ảnh màn hình `.png` nếu cần bổ sung.)*
 - [x] `02-w1-07-s3-cli-audit.txt` — Log AWS CLI (chỉ đọc) & `boto3.validate_template` xác nhận bucket `sagemaker-canvas-24110038-w2` (`us-east-1`): đủ 4 cờ Block Public Access (`true`), SSE-S3 (`AES256`, `BucketKeyEnabled: true`), tag `Project=sagemaker-canvas-ml` & `Owner=24110038`, 3 object trong `data/`, và template CloudFormation `infra/s3-bucket.yaml` hợp lệ qua API UTF-8 (CLI `file://` trên Windows báo lỗi mã hoá UTF-8 ở comment dòng 1).
@@ -25,3 +26,17 @@ Thư mục lưu ảnh chụp màn hình và log CLI minh chứng cho các phần
 - [ ] `09-w2-06-studio-notebook-read-s3.png` — SageMaker Studio notebook `custom_model_comparison.ipynb` đọc thành công `train.csv`/`test.csv` từ S3 bằng `LabRole`.
 - [ ] `10-w2-07-studio-notebook-metrics-cm.png` — Kết quả huấn luyện, bảng chỉ số và Confusion Matrix trên `test.csv` trong notebook.
 - [ ] `11-w2-canvas-logout-and-studio-shutdown.png` — Bằng chứng đã log out / xoá app Canvas, tắt kernel/app Studio trước khi End Lab.
+=======
+## Checklist ảnh cần chụp trong Tuần 2
+- [x] `01-w1-04-split-dataset-output-redacted.png` — Kết quả chạy `scripts/split_dataset.py` và nội dung `split_report.json` (số dòng, số cột, tỷ lệ lớp, seed `42`). (Kèm log kiểm tra: `01-w1-04-split-check.txt`)
+- [x] `02-w1-07-s3-bucket-security-tags-redacted.png` — S3 bucket tạo mới ở `us-east-1` (bật đủ 4 cờ Block Public Access, mã hoá SSE-S3 `AES256`, tag `Project=sagemaker-canvas-ml` và `Owner=24110065`).
+- [x] `03-w1-07-s3-upload-train-test-redacted.png` — File `train.csv`, `test.csv` và `test_features.csv` đã upload lên S3 bucket (`data/`).
+- [x] `04-w2-01-canvas-import-dataset-redacted.png` — Import `train.csv` vào SageMaker Canvas, màn hình xác nhận validation complete (`0 errors`).
+- [x] `05-w2-02-canvas-quick-build-metrics-redacted.png` — Kết quả Quick build (`Accuracy 75.067%`, `F1 0.631`, top Column impact).
+- [x] `06-w2-03-canvas-standard-build-metrics-redacted.png` — Trạng thái Standard build (`Version 2`, bắt đầu lúc `13:48`, đang chạy nền `2–4 hours`).
+- [x] `07-w2-04-canvas-feature-importance-cm-redacted.png` — Biểu đồ Feature Importance (Column impact) và Confusion Matrix trên Canvas (`TP=240, FN=59, FP=222, TN=606`).
+- [x] `08-w2-05-canvas-batch-prediction-redacted.png` — Kết quả Batch prediction trên `test_features.csv` (`1,409` dòng).
+- [x] `09-w2-06-studio-notebook-read-s3-redacted.png` — SageMaker Studio notebook `custom_model_comparison.ipynb` đọc thành công `train.csv`/`test.csv` từ S3 bằng `LabRole`.
+- [x] `10-w2-07-studio-notebook-metrics-cm-redacted.png` — Kết quả huấn luyện, bảng chỉ số và Confusion Matrix trên `test.csv` trong notebook (`LogisticRegression`, `RandomForest`, `XGBoost`).
+- [x] `11-w2-canvas-logout-and-studio-shutdown-redacted.png` — Bằng chứng đã tắt JupyterLab space `quickstart-default-0v77w5` (`Stopped`).
+>>>>>>> 230e064839a5860a85dcbcc60a077ba692614a2e

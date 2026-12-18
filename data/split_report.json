@@ -1,0 +1,64 @@
+{
+  "input_file": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "target_column": "Churn",
+  "test_size": 0.2,
+  "seed": 42,
+  "stratified": true,
+  "dropped_missing_target_rows": 0,
+  "index_overlap_count": 0,
+  "input_shape": {
+    "rows": 7043,
+    "columns": 21
+  },
+  "train_shape": {
+    "rows": 5634,
+    "columns": 21
+  },
+  "test_shape": {
+    "rows": 1409,
+    "columns": 21
+  },
+  "train_class_distribution": {
+    "No": {
+      "count": 4139,
+      "ratio_pct": 73.46
+    },
+    "Yes": {
+      "count": 1495,
+      "ratio_pct": 26.54
+    }
+  },
+  "test_class_distribution": {
+    "No": {
+      "count": 1035,
+      "ratio_pct": 73.46
+    },
+    "Yes": {
+      "count": 374,
+      "ratio_pct": 26.54
+    }
+  },
+  "missing_values_by_column": {
+    "customerID": 0,
+    "gender": 0,
+    "SeniorCitizen": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "tenure": 0,
+    "PhoneService": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaperlessBilling": 0,
+    "PaymentMethod": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 0,
+    "Churn": 0
+  }
+}
