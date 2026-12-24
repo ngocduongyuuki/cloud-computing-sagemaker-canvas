@@ -1,0 +1,65 @@
+=== W3 CLOUDWATCH AUDIT CLI (US-EAST-1, 24110038) ===
+Timestamp: 2026-12-24 20:20:20 +07:00
+
+--- aws logs describe-log-groups --region us-east-1 (exit=0) ---
+{
+    "logGroups": [
+        {
+            "logGroupName": "/aws/lambda/RedshiftEventSubscription",
+            "creationTime": 1797513493369,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftEventSubscription:*",
+            "storedBytes": 3587,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftEventSubscription",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/lambda/RedshiftOverwatch",
+            "creationTime": 1797513496266,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftOverwatch:*",
+            "storedBytes": 1571,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RedshiftOverwatch",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/lambda/RoleCreationFunction",
+            "creationTime": 1797513446253,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RoleCreationFunction:*",
+            "storedBytes": 1164,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/lambda/RoleCreationFunction",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/sagemaker/studio",
+            "creationTime": 1797575295241,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/studio:*",
+            "storedBytes": 144602,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/studio",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        }
+    ]
+}
+
+--- aws cloudwatch list-metrics --namespace AWS/SageMaker --region us-east-1 (exit=0) ---
+{
+    "Metrics": []
+}
+
+--- aws cloudwatch describe-alarms --region us-east-1 (exit=0) ---
+{
+    "MetricAlarms": [],
+    "CompositeAlarms": [],
+    "LogAlarms": []
+}
+

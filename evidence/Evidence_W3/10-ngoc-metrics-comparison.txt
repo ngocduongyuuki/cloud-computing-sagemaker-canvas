@@ -1,0 +1,28 @@
+=== W2-06/W2-07/W3-01 MODEL COMPARISON ON EXACT test.csv (1,409 ROWS) ===
+Timestamp: 2026-12-24 20:58:11 +07:00
+Dataset: Telco Customer Churn | train.csv=5634 | test.csv=1409 | seed=42
+Blank TotalCharges (' '): train=8, test=3 (coerced to NaN -> median impute)
+Excluded ID column: ['customerID']
+Local XGBoost installed: False
+
+--- 1. FAIR COMPARISON ON test.csv (1,409 ROWS, SAME TEST SET & THRESHOLD 0.5 / CANVAS DEFAULT) ---
+Model                                         Acc     Prec   Recall       F1      AUC   Time(s)      TN/FP/FN/TP
+----------------------------------------------------------------------------------------------------------------
+Canvas Quick build (Ngọc — V1)             0.7587   0.5309   0.7807   0.6320   0.8372   639.000   777/258/82/292
+LogisticRegression (Local Python)          0.8055   0.6572   0.5588   0.6040   0.8419     0.162  926/109/165/209
+RandomForestClassifier (Local Python)      0.7786   0.6062   0.4733   0.5315   0.8171     0.797  920/115/197/177
+Canvas Standard build (Vân — V2)         Chờ dữ liệu từ Vân
+
+--- 2. NOTE: CANVAS INTERNAL VALIDATION (1,127 ROWS = 20% OF train.csv, NOT test.csv) ---
+Canvas Quick build (telco_churn_24110038 V1, Positive Class=Yes):
+  Accuracy=0.7507 (75.067%) | Precision=0.5195 (51.948%) | Recall=0.8027 (80.268%) | F1=0.6308 (63.075%) | AUC-ROC=0.8380
+  Confusion Matrix (1,127 rows): TP=240, FN=59, FP=222, TN=606
+
+--- 3. REFERENCE: VAN WEEK 2 SAGEMAKER STUDIO (ml.t3.medium, test.csv 1,409 ROWS) ---
+  LogisticRegression (Vân — Studio ml.t3.medium, W2)   Acc=0.8055 | F1=0.6040 | AUC=0.8419 | Time=0.100s
+  XGBoost (Vân — Studio ml.t3.medium, W2)              Acc=0.7864 | F1=0.5657 | AUC=0.8310 | Time=0.335s
+  RandomForest (Vân — Studio ml.t3.medium, W2)         Acc=0.7757 | F1=0.5241 | AUC=0.8186 | Time=1.253s
+
+--- 4. ENVIRONMENT NOTE ---
+Custom models above were evaluated in Local Python using the exact pipeline of notebooks/custom_model_comparison.ipynb (seed=42).
+Canvas Quick build predictions were generated on AWS SageMaker Canvas (us-east-1) via Batch prediction and exported from S3.

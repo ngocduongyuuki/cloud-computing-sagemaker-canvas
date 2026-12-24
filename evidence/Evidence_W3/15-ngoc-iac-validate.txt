@@ -1,0 +1,52 @@
+=== W3 IAC TEMPLATE VALIDATION (US-EAST-1, 24110038) ===
+Timestamp: 2026-12-24 20:16:32 +07:00
+
+--- aws cloudformation validate-template --template-body file://infra/s3-bucket.yaml --region us-east-1 (exit=252) ---
+aws.exe : 
+At line:30 char:12
++ $resCli = (& aws cloudformation validate-template --template-body fil ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (ParamValidation): Error parsing parameter '--template-body': Unable to load paramfile 
+(infra/s3-bucket.yaml), text contents could not be decoded.  If this is a binary file, please use the fileb:// prefix 
+instead of the file:// prefix.
+
+--- boto3 cloudformation.validate_template (UTF-8) (exit=0) ---
+{
+  "Parameters": [
+    {
+      "ParameterKey": "BucketName",
+      "NoEcho": false,
+      "Description": "Globally unique name for the S3 bucket."
+    },
+    {
+      "ParameterKey": "ProjectTag",
+      "DefaultValue": "sagemaker-canvas-ml",
+      "NoEcho": false,
+      "Description": "Value for the Project tag."
+    },
+    {
+      "ParameterKey": "OwnerTag",
+      "NoEcho": false,
+      "Description": "Student ID of the bucket owner (e.g. 24110038 or 24110065)."
+    }
+  ],
+  "Description": "Create an S3 bucket with Block Public Access, SSE-S3 encryption, and Project/Owner tags for SageMaker Canvas lab.",
+  "ResponseMetadata": {
+    "RequestId": "9c73de9a-dd0f-41cf-9050-6b17d355ba2a",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "9c73de9a-dd0f-41cf-9050-6b17d355ba2a",
+      "strict-transport-security": "max-age=47304000; includeSubDomains",
+      "cache-control": "no-store, no-cache",
+      "date": "Thu, 24 Dec 2026 13:16:38 GMT",
+      "content-type": "text/xml",
+      "content-length": "1074",
+      "connection": "keep-alive"
+    },
+    "RetryAttempts": 0
+  }
+}
+

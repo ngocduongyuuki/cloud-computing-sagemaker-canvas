@@ -1,0 +1,147 @@
+=== W3 SECURITY AUDIT CLI (S3 + IAM, US-EAST-1, 24110038) ===
+Timestamp: 2026-12-24 20:16:19 +07:00
+
+--- aws s3api get-public-access-block --bucket sagemaker-canvas-24110038-w2 (exit=0) ---
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+--- aws s3api get-bucket-encryption --bucket sagemaker-canvas-24110038-w2 (exit=0) ---
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+
+--- aws s3api get-bucket-tagging --bucket sagemaker-canvas-24110038-w2 (exit=0) ---
+{
+    "TagSet": [
+        {
+            "Key": "Project",
+            "Value": "sagemaker-canvas-ml"
+        },
+        {
+            "Key": "Owner",
+            "Value": "24110038"
+        }
+    ]
+}
+
+--- aws s3 ls s3://sagemaker-canvas-24110038-w2/data/ (exit=0) ---
+2026-12-17 20:39:21          0 
+2026-12-17 20:43:50     194674 test.csv
+2026-12-17 20:43:51     190067 test_features.csv
+2026-12-17 20:43:52     776827 train.csv
+
+--- aws iam get-role --role-name LabRole (exit=0) ---
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "LabRole",
+        "RoleId": "AROA5MVSD2J22JUJ7VCI2",
+        "Arn": "arn:aws:iam::920570286709:role/LabRole",
+        "CreateDate": "2026-12-17T13:16:58+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Principal": {
+                        "Service": [
+                            "glue.amazonaws.com",
+                            "ec2.amazonaws.com",
+                            "credentials.iot.amazonaws.com",
+                            "cloudtrail.amazonaws.com",
+                            "eks.amazonaws.com",
+                            "iot.amazonaws.com",
+                            "iotanalytics.amazonaws.com",
+                            "sns.amazonaws.com",
+                            "ecs-tasks.amazonaws.com",
+                            "secretsmanager.amazonaws.com",
+                            "athena.amazonaws.com",
+                            "redshift.amazonaws.com",
+                            "application-autoscaling.amazonaws.com",
+                            "lambda.amazonaws.com",
+                            "codewhisperer.amazonaws.com",
+                            "cloudformation.amazonaws.com",
+                            "ecs.amazonaws.com",
+                            "ec2.application-autoscaling.amazonaws.com",
+                            "elasticloadbalancing.amazonaws.com",
+                            "sqs.amazonaws.com",
+                            "elasticfilesystem.amazonaws.com",
+                            "codedeploy.amazonaws.com",
+                            "rekognition.amazonaws.com",
+                            "apigateway.amazonaws.com",
+                            "cognito-idp.amazonaws.com",
+                            "firehose.amazonaws.com",
+                            "s3.amazonaws.com",
+                            "eks-fargate-pods.amazonaws.com",
+                            "states.amazonaws.com",
+                            "deepracer.amazonaws.com",
+                            "forecast.amazonaws.com",
+                            "resource-groups.amazonaws.com",
+                            "servicecatalog.amazonaws.com",
+                            "rds.amazonaws.com",
+                            "batch.amazonaws.com",
+                            "kinesisanalytics.amazonaws.com",
+                            "scheduler.amazonaws.com",
+                            "kinesis.amazonaws.com",
+                            "kms.amazonaws.com",
+                            "backup.amazonaws.com",
+                            "pipes.amazonaws.com",
+                            "databrew.amazonaws.com",
+                            "sagemaker.amazonaws.com",
+                            "autoscaling.amazonaws.com",
+                            "dynamodb.amazonaws.com",
+                            "ssm.amazonaws.com",
+                            "elasticbeanstalk.amazonaws.com",
+                            "iotevents.amazonaws.com",
+                            "elasticmapreduce.amazonaws.com",
+                            "events.amazonaws.com",
+                            "codecommit.amazonaws.com",
+                            "logs.amazonaws.com"
+                        ],
+                        "AWS": "arn:aws:iam::920570286709:role/LabRole"
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        },
+        "Description": "",
+        "MaxSessionDuration": 3600,
+        "MaxSigninSessionDuration": 3600,
+        "Tags": [
+            {
+                "Key": "cloudlab",
+                "Value": "c240753a6036346l19194813t1w920570286709"
+            }
+        ],
+        "RoleLastUsed": {
+            "LastUsedDate": "2026-12-18T06:41:52+00:00",
+            "Region": "us-east-1"
+        }
+    }
+}
+
+--- aws iam list-users (exit=0) ---
+{
+    "Users": []
+}
+

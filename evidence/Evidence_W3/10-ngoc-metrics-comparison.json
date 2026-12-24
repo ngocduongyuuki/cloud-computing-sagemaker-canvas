@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-12-24 20:58:11 +07:00",
+  "seed": 42,
+  "has_xgboost_local": false,
+  "train_rows": 5634,
+  "test_rows": 1409,
+  "total_charges_blank_train": 8,
+  "total_charges_blank_test": 3,
+  "canvas_internal_validation_1127": {
+    "model": "Canvas Quick build (Ngọc — V1, Validation nội bộ)",
+    "eval_split": "20% holdout nội bộ từ train.csv (1,127 rows — KHÔNG phải test.csv)",
+    "positive_class": "Yes",
+    "accuracy": 0.75067,
+    "precision": 0.51948,
+    "recall": 0.80268,
+    "f1": 0.63075,
+    "auc_roc": 0.838,
+    "confusion_matrix": {
+      "tp": 240,
+      "fn": 59,
+      "fp": 222,
+      "tn": 606
+    }
+  },
+  "fair_comparison_test_1409": [
+    {
+      "n_samples": 1409,
+      "accuracy": 0.758694,
+      "precision": 0.530909,
+      "recall": 0.780749,
+      "f1": 0.632035,
+      "auc_roc": 0.837243,
+      "confusion_matrix": {
+        "tn": 777,
+        "fp": 258,
+        "fn": 82,
+        "tp": 292
+      },
+      "model": "Canvas Quick build (Ngọc — V1)",
+      "environment": "AWS SageMaker Canvas (us-east-1, telco_churn_24110038 V1)",
+      "eval_split": "test.csv (1,409 rows via Batch prediction)",
+      "train_time_sec": 639.0,
+      "note": "Loại customerID; Batch job batchInfer-telco_churn_24110038-telco_test_features_24110038-1798120423"
+    },
+    {
+      "n_samples": 1409,
+      "accuracy": 0.805536,
+      "precision": 0.657233,
+      "recall": 0.558824,
+      "f1": 0.604046,
+      "auc_roc": 0.841861,
+      "confusion_matrix": {
+        "tn": 926,
+        "fp": 109,
+        "fn": 165,
+        "tp": 209
+      },
+      "model": "LogisticRegression (Local Python)",
+      "environment": "Local Python (pipeline notebooks/custom_model_comparison.ipynb, seed=42)",
+      "eval_split": "test.csv (1,409 rows)",
+      "train_time_sec": 0.162,
+      "note": "Cùng seed 42, bỏ customerID, ép TotalCharges coerce -> NaN rồi median impute"
+    },
+    {
+      "n_samples": 1409,
+      "accuracy": 0.778566,
+      "precision": 0.606164,
+      "recall": 0.473262,
+      "f1": 0.531532,
+      "auc_roc": 0.817132,
+      "confusion_matrix": {
+        "tn": 920,
+        "fp": 115,
+        "fn": 197,
+        "tp": 177
+      },
+      "model": "RandomForestClassifier (Local Python)",
+      "environment": "Local Python (pipeline notebooks/custom_model_comparison.ipynb, seed=42)",
+      "eval_split": "test.csv (1,409 rows)",
+      "train_time_sec": 0.797,
+      "note": "Cùng seed 42, bỏ customerID, ép TotalCharges coerce -> NaN rồi median impute"
+    }
+  ],
+  "van_standard_build_v2": {
+    "model_id": "Model_20261218_062850 Version 2",
+    "status": "Chờ dữ liệu từ Vân"
+  },
+  "van_studio_w2_reference": [
+    {
+      "model": "LogisticRegression (Vân — Studio ml.t3.medium, W2)",
+      "accuracy": 0.8055,
+      "f1": 0.604,
+      "auc_roc": 0.8419,
+      "train_time_sec": 0.1,
+      "eval_split": "test.csv (1,409 rows)"
+    },
+    {
+      "model": "XGBoost (Vân — Studio ml.t3.medium, W2)",
+      "accuracy": 0.7864,
+      "f1": 0.5657,
+      "auc_roc": 0.831,
+      "train_time_sec": 0.335,
+      "eval_split": "test.csv (1,409 rows)"
+    },
+    {
+      "model": "RandomForest (Vân — Studio ml.t3.medium, W2)",
+      "accuracy": 0.7757,
+      "f1": 0.5241,
+      "auc_roc": 0.8186,
+      "train_time_sec": 1.253,
+      "eval_split": "test.csv (1,409 rows)"
+    }
+  ],
+  "canvas_column_impact_top10": [
+    [
+      "Contract",
+      27.021
+    ],
+    [
+      "tenure",
+      14.136
+    ],
+    [
+      "InternetService",
+      9.282
+    ],
+    [
+      "PaymentMethod",
+      7.111
+    ],
+    [
+      "MonthlyCharges",
+      6.286
+    ],
+    [
+      "TotalCharges",
+      5.661
+    ],
+    [
+      "OnlineSecurity",
+      5.16
+    ],
+    [
+      "TechSupport",
+      4.97
+    ],
+    [
+      "PaperlessBilling",
+      2.91
+    ],
+    [
+      "MultipleLines",
+      2.819
+    ]
+  ]
+}
