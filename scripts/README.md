@@ -37,3 +37,14 @@ Kết quả tạo trong thư mục đích:
 - `test.csv`: tập kiểm tra có cột mục tiêu (dùng để đánh giá model trong notebook và đối chiếu kết quả Batch prediction của Canvas).
 - `test_features.csv`: bản `test.csv` đã bỏ cột mục tiêu (cùng thứ tự dòng, dùng khi Batch prediction yêu cầu file đầu vào không chứa nhãn).
 - `split_report.json`: thống kê số dòng/cột, số lượng và tỷ lệ lớp (%), số dòng thiếu target bị loại (nếu có), kiểm tra không trùng lặp index, số giá trị thiếu theo cột (`missing_values_by_column`), số ô chỉ gồm khoảng trắng (`whitespace_only_by_column`, ví dụ chuỗi `" "` ở cột `TotalCharges`), seed và tên file gốc (không chứa nội dung dữ liệu).
+
+## Các script khác trong `scripts/`
+
+- `scripts/w1_07_setup_s3.ps1`: Script PowerShell tự động tạo S3 bucket ở `us-east-1`, bật đủ 4 cờ Block Public Access, bật mã hoá SSE-S3 (`AES256`), gắn tag `Project=sagemaker-canvas-ml` và `Owner`, rồi upload `train.csv`, `test.csv`, `test_features.csv` lên `data/`:
+  ```powershell
+  ./scripts/w1_07_setup_s3.ps1 -BucketName <TEN_BUCKET_DUY_NHAT> -OwnerId 24110065
+  ```
+- `scripts/generate_w3_charts.py`: Script Python tạo biểu đồ so sánh hiệu năng Canvas vs Studio Notebook (`evidence/Evidence_W3/w3-01-model-comparison.png`) và biểu đồ đặc trưng quan trọng (`evidence/Evidence_W3/w3-02-feature-importance.png`) từ số liệu Tuần 2 và `data/train.csv`:
+  ```bash
+  python scripts/generate_w3_charts.py
+  ```
