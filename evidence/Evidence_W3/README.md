@@ -35,6 +35,7 @@ Thư mục lưu ảnh chụp màn hình gốc (không che, không cắt, không 
 | 15 | `15-ngoc-iac-validate.txt` | `20:16` | `W3-05`: Log kiểm chứng `infra/s3-bucket.yaml` — lỗi encoding UTF-8 trên Windows CLI `file://` (`exit=252` ở comment tiếng Việt dòng 1) và xác nhận hợp lệ qua `boto3` UTF-8 (`exit=0`, `HTTPStatusCode: 200`). |
 | 16 | `16-ngoc-canvas-app-deleted.png` | `20:58` | Dọn phiên: AWS Console `User details: user-24110038` xác nhận app `Canvas/default` đã chuyển `Deleted` sau khi Log out. |
 | 16b | `16b-ngoc-cleanup-list-apps.txt` | `20:58` | Dọn phiên: Log CLI `aws sagemaker list-apps --region us-east-1` xác nhận `Canvas/default` ở trạng thái **`Deleted`** (0 app đang chạy). |
+| 17 | `17-ngoc-end-lab.png` | `21:22` | Kết thúc phiên: Tab `Launch AWS Academy Learner Lab` sau khi bấm **`End Lab`** (`Yes`, không bấm `Reset`) — `AWS` chấm đỏ (`AWS Status: Terminated` / `Lab terminated`), timer `00:00`, `Used $2.5 of $50`, đồng hồ taskbar `9:22 PM 12/24/2026`. |
 
 ## Minh chứng tài khoản `24110065` (Nguyễn Thị Thuý Vân)
 - *Chờ dữ liệu từ Vân (kết quả `Model_20261218_062850` Version 2 Standard build và các minh chứng Tuần 3).*
