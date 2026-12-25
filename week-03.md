@@ -62,7 +62,9 @@
 
 | Thành viên | Công cụ | Phiên bản/model | Dùng cho việc gì (Task ID) | Prompt đã dùng | Bạn tự kiểm tra, sửa, hiểu thế nào |
 |---|---|---|---|---|---|
-| Dương Thị Như Ngọc (`24110038`) | Gemini | `Hellium` | W3-01, W3-03..W3-08 (24/12): Lập prompt/kịch bản tự động hoá thao tác Tuần 3, rà soát cấu trúc báo cáo & quy tắc bảo mật | Lập kế hoạch/kịch bản kiểm thử, thu thập minh chứng Tuần 3 và tổng hợp `week-03.md` | Tự kiểm tra toàn bộ số liệu trực tiếp trên AWS Console/CLI, kiểm chứng ảnh gốc, rà `git status` và tự duyệt commit/push. |
+| Dương Thị Như Ngọc (`24110038`) | Gemini | `Gemini (web)` | W3-01, W3-03..W3-08 (24/12): Lập prompt/kịch bản tự động hoá thao tác Tuần 3, rà soát cấu trúc báo cáo & quy tắc bảo mật | Lập kế hoạch/kịch bản kiểm thử, thu thập minh chứng Tuần 3 và tổng hợp `week-03.md` | Tự kiểm tra toàn bộ số liệu trực tiếp trên AWS Console/CLI, kiểm chứng ảnh gốc, rà `git status` và tự duyệt commit/push. |
+| Nguyễn Thị Thuý Vân (`24110065`) | Antigravity AI Assistant | Gemini | W3-01..W3-06 (24/12): Tổng hợp so sánh, sinh biểu đồ, sửa merge conflict notebook, kiểm tra AWS Console (`S3`, `IAM`, `CloudFormation`, `Cost Explorer`, `SageMaker`, `CloudWatch`) | Yêu cầu thực hiện các đầu việc Tuần 3 local và kiểm tra trực tiếp trên AWS Console dưới tài khoản `24110065` | Kiểm tra lại số liệu từ `week-02.md`, đối chiếu kết quả thực tế trên từng màn hình AWS Console (`6828-6484-8789`) và xác nhận xoá stack thử nghiệm. |
+
 ---
 
 ## Phiên AWS trong tuần
