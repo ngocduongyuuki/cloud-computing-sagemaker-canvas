@@ -1,0 +1,151 @@
+﻿{
+    "AutoMLJobName": "Canvas1798637191074",
+    "AutoMLJobArn": "arn:aws:sagemaker:us-east-1:920570286709:automl-job/Canvas1798637191074",
+    "AutoMLJobInputDataConfig": [
+        {
+            "ChannelType": "training",
+            "ContentType": "text/csv;header=present",
+            "CompressionType": "None",
+            "DataSource": {
+                "S3DataSource": {
+                    "S3DataType": "S3Prefix",
+                    "S3Uri": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Datasets/298b3fef-6331-4a9f-92dc-fa2be92c0e9d/1798637184.2603"
+                }
+            }
+        }
+    ],
+    "OutputDataConfig": {
+        "S3OutputPath": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Training/output/"
+    },
+    "RoleArn": "arn:aws:iam::920570286709:role/LabRole",
+    "AutoMLJobObjective": {
+        "MetricName": "F1"
+    },
+    "AutoMLProblemTypeConfig": {
+        "TabularJobConfig": {
+            "CandidateGenerationConfig": {},
+            "CompletionCriteria": {
+                "MaxCandidates": 100
+            },
+            "FeatureSpecificationS3Uri": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Training/Canvas1798637191311/feature_specification.json",
+            "Mode": "ENSEMBLING",
+            "GenerateCandidateDefinitionsOnly": false,
+            "ProblemType": "BinaryClassification",
+            "TargetAttributeName": "Churn"
+        }
+    },
+    "AutoMLProblemTypeConfigName": "Tabular",
+    "CreationTime": "2026-12-30T20:26:31.578000+07:00",
+    "EndTime": "2026-12-30T20:44:47.685000+07:00",
+    "LastModifiedTime": "2026-12-30T20:44:47.723000+07:00",
+    "BestCandidate": {
+        "CandidateName": "WeightedEnsemble-L2-FULL-t10920570286709Canvas1798637191074",
+        "FinalAutoMLJobObjectiveMetric": {
+            "Type": "Maximize",
+            "MetricName": "F1",
+            "Value": 0.6420764923095703,
+            "StandardMetricName": "F1"
+        },
+        "ObjectiveStatus": "Succeeded",
+        "CandidateSteps": [
+            {
+                "CandidateStepType": "AWS::SageMaker::ProcessingJob",
+                "CandidateStepArn": "arn:aws:sagemaker:us-east-1:920570286709:processing-job/Canvas1798637191074-t10-1-4b0c49d8174248bbb6ebebe57ef5c924603d2",
+                "CandidateStepName": "Canvas1798637191074-t10-1-4b0c49d8174248bbb6ebebe57ef5c924603d2"
+            }
+        ],
+        "CandidateStatus": "Completed",
+        "InferenceContainers": [
+            {
+                "Image": "763104351884.dkr.ecr.us-east-1.amazonaws.com/autogluon-inference:1.1.0-cpu-py310-ubuntu20.04",
+                "ModelDataUrl": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Training/output/Canvas1798637191074/sagemaker-automl-candidates/model/WeightedEnsemble-L2-FULL-t10/model.tar.gz",
+                "Environment": {
+                    "MODEL_NAME": "WeightedEnsemble-L2-FULL",
+                    "SAGEMAKER_DEFAULT_INVOCATIONS_ACCEPT": "text/csv",
+                    "SAGEMAKER_INFERENCE_OUTPUT": "predicted_label",
+                    "SAGEMAKER_INFERENCE_SUPPORTED": "predicted_label,probability,probabilities,labels",
+                    "SAGEMAKER_PROGRAM": "tabular_serve.py",
+                    "SAGEMAKER_SUBMIT_DIRECTORY": "/opt/ml/model/code"
+                }
+            }
+        ],
+        "CreationTime": "2026-12-30T20:27:00+07:00",
+        "EndTime": "2026-12-30T20:38:31+07:00",
+        "LastModifiedTime": "2026-12-30T20:44:46.811000+07:00",
+        "CandidateProperties": {
+            "CandidateArtifactLocations": {
+                "Explainability": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Training/output/Canvas1798637191074/documentation/explainability/output/Canvas1798637191074-t10-1-4b0c49d8174248bbb6ebebe57ef5c924603d2",
+                "ModelInsights": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Training/output/Canvas1798637191074/documentation/model_monitor/output/WeightedEnsemble-L2-FULL-t10920570286709Canvas1798637191074"
+            },
+            "CandidateMetrics": [
+                {
+                    "MetricName": "Accuracy",
+                    "StandardMetricName": "Accuracy",
+                    "Value": 0.7675244212150574,
+                    "Set": "Validation"
+                },
+                {
+                    "MetricName": "F1",
+                    "StandardMetricName": "F1",
+                    "Value": 0.6420764923095703,
+                    "Set": "Validation"
+                },
+                {
+                    "MetricName": "BalancedAccuracy",
+                    "StandardMetricName": "BalancedAccuracy",
+                    "Value": 0.7734113931655884,
+                    "Set": "Validation"
+                },
+                {
+                    "MetricName": "AUC",
+                    "StandardMetricName": "AUC",
+                    "Value": 0.8473454117774963,
+                    "Set": "Validation"
+                },
+                {
+                    "MetricName": "Precision",
+                    "StandardMetricName": "Precision",
+                    "Value": 0.542725145816803,
+                    "Set": "Validation"
+                },
+                {
+                    "MetricName": "Recall",
+                    "StandardMetricName": "Recall",
+                    "Value": 0.785953164100647,
+                    "Set": "Validation"
+                },
+                {
+                    "MetricName": "LogLoss",
+                    "StandardMetricName": "LogLoss",
+                    "Value": 0.46083828806877136,
+                    "Set": "Validation"
+                },
+                {
+                    "MetricName": "InferenceLatency",
+                    "StandardMetricName": "InferenceLatency",
+                    "Value": 0.10776982456445694,
+                    "Set": "Validation"
+                }
+            ]
+        }
+    },
+    "AutoMLJobStatus": "Completed",
+    "AutoMLJobSecondaryStatus": "Completed",
+    "AutoMLJobArtifacts": {
+        "CandidateDefinitionNotebookLocation": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Training/output/Canvas1798637191074/sagemaker-automl-candidates/notebooks/SageMakerAutopilotCandidateDefinitionNotebook.ipynb",
+        "DataExplorationNotebookLocation": "s3://sagemaker-us-east-1-920570286709/Canvas/user-24110038/Training/output/Canvas1798637191074/sagemaker-automl-candidates/notebooks/SageMakerAutopilotDataExplorationNotebook.ipynb"
+    },
+    "ResolvedAttributes": {
+        "AutoMLJobObjective": {
+            "MetricName": "F1"
+        },
+        "AutoMLProblemTypeResolvedAttributes": {
+            "TabularResolvedAttributes": {
+                "ProblemType": "BinaryClassification"
+            }
+        }
+    },
+    "SecurityConfig": {
+        "EnableInterContainerTrafficEncryption": true
+    }
+}

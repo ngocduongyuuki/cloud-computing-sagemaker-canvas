@@ -1,0 +1,21 @@
+﻿=== W4 CLEANUP CHECK: SAGEMAKER LIST-APPS ===
+Timestamp (GMT+7): 2026-12-30 21:07:31 +07:00
+Region: us-east-1 | Account: 920570286709 | UserProfile: user-24110038
+> aws sagemaker list-apps --region us-east-1 --output json
+{
+    "Apps": [
+        {
+            "DomainId": "d-vvsnvltoxhkh",
+            "UserProfileName": "user-24110038",
+            "AppType": "Canvas",
+            "AppName": "default",
+            "Status": "Deleted",
+            "CreationTime": "2026-12-30T20:20:30.502000+07:00",
+            "ResourceSpec": {
+                "SageMakerImageArn": "arn:aws:ecr:us-east-1:887303276442:repository/looseleaf-canvas-environment-1.0",
+                "InstanceType": "system"
+            }
+        }
+    ]
+}
+

@@ -1,0 +1,25 @@
+=== W4-01 FAIR MODEL COMPARISON ON EXACT data/test.csv (1,409 ROWS) ===
+Timestamp (GMT+7): 2026-12-30 21:03:37 +07:00
+Dataset: Telco Customer Churn | train.csv=5634 | test.csv=1409 (Churn=Yes: 374) | seed=42
+Blank TotalCharges (' '): train=8, test=3 (coerced to NaN -> median impute)
+Excluded ID column: ['customerID']
+Local XGBoost installed: False
+Standard build CSV present: True
+
+--- 1. FAIR COMPARISON ON test.csv (1,409 ROWS, SAME TEST SET, CM SUM=1409, TP+FN=374) ---
+Model                                           Acc     Prec   Recall       F1      AUC   Time(s)        TN/FP/FN/TP
+--------------------------------------------------------------------------------------------------------------------
+Canvas Quick build (Ngọc — V1, W3)           0.7587   0.5309   0.7807   0.6320   0.8372   639.000     777/258/82/292
+Canvas Standard build (Ngọc — V2, W4)        0.7637   0.5397   0.7460   0.6263   0.8431  1096.100     797/238/95/279
+LogisticRegression (Local Python)            0.8055   0.6572   0.5588   0.6040   0.8419     0.158    926/109/165/209
+RandomForestClassifier (Local Python)        0.7786   0.6062   0.4733   0.5315   0.8171     0.728    920/115/197/177
+
+--- 2. REFERENCE: VAN (24110065) WEEK 2 SAGEMAKER STUDIO (ml.t3.medium, test.csv 1,409 ROWS) ---
+  LogisticRegression (Vân — Studio ml.t3.medium, W2)   Acc=0.8055 | F1=0.6040 | AUC=0.8419 | Time=0.100s
+  XGBoost (Vân — Studio ml.t3.medium, W2)              Acc=0.7864 | F1=0.5657 | AUC=0.8310 | Time=0.335s
+  RandomForest (Vân — Studio ml.t3.medium, W2)         Acc=0.7757 | F1=0.5241 | AUC=0.8186 | Time=1.253s
+
+--- 3. NOTE ON CANVAS PROBABILITY CONVERSION ---
+SageMaker Canvas Batch Prediction outputs 'probability' of the predicted class.
+Values were converted to P(Churn == 'Yes') = p if pred=='Yes' else (1 - p) before computing AUC-ROC.
+Internal Canvas validation (1,127 rows = 20% of train.csv) is reported separately from test.csv (1,409 rows).

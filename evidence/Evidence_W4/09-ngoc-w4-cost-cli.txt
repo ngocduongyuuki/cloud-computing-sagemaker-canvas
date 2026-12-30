@@ -1,0 +1,243 @@
+﻿=== W4 COST EXPLORER, CLOUDWATCH & S3 AUDIT ===
+Timestamp (GMT+7): 2026-12-30 21:04:03 +07:00
+Region: us-east-1 | Account: 920570286709 | Student: Duong Thi Nhu Ngoc (24110038)
+Note: Cost Explorer API called ONCE ($0.01/call). AWS Budgets (Learner Lab counter) typically lags 8-12 hours.
+
+--- 1. COST EXPLORER (2026-12-01 to 2026-12-31, MONTHLY, BY SERVICE) ---
+> aws ce get-cost-and-usage --time-period Start=2026-12-01,End=2026-12-31 --granularity MONTHLY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE --region us-east-1 --output json
+{
+    "GroupDefinitions": [
+        {
+            "Type": "DIMENSION",
+            "Key": "SERVICE"
+        }
+    ],
+    "ResultsByTime": [
+        {
+            "TimePeriod": {
+                "Start": "2026-12-01",
+                "End": "2026-12-31"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "AWS CloudFormation"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Cost Explorer"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0.02",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Key Management Service"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0.000132",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Lambda"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic File System"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0.0000006601",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "6.3214274608",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0.0041252296",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0.0053187097",
+                            "Unit": "USD"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Tax"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "0",
+                            "Unit": "USD"
+                        }
+                    }
+                }
+            ],
+            "Estimated": true
+        }
+    ],
+    "DimensionValueAttributes": []
+}
+
+--- 2. CLOUDWATCH LOG GROUPS (/aws/sagemaker) ---
+> aws logs describe-log-groups --log-group-name-prefix /aws/sagemaker --region us-east-1 --output json
+{
+    "logGroups": [
+        {
+            "logGroupName": "/aws/sagemaker/ProcessingJobs",
+            "creationTime": 1798637449763,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/ProcessingJobs:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/ProcessingJobs",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/sagemaker/TrainingJobs",
+            "creationTime": 1798119612913,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/TrainingJobs:*",
+            "storedBytes": 29770,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/TrainingJobs",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/sagemaker/studio",
+            "creationTime": 1797575295241,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/studio:*",
+            "storedBytes": 1054087,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:920570286709:log-group:/aws/sagemaker/studio",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        }
+    ]
+}
+
+--- 3. S3 PUBLIC ACCESS BLOCK ---
+> aws s3api get-public-access-block --bucket sagemaker-canvas-24110038-w2 --region us-east-1 --output json
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+--- 4. S3 BUCKET ENCRYPTION ---
+> aws s3api get-bucket-encryption --bucket sagemaker-canvas-24110038-w2 --region us-east-1 --output json
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+
+--- 5. S3 BUCKET TAGGING ---
+> aws s3api get-bucket-tagging --bucket sagemaker-canvas-24110038-w2 --region us-east-1 --output json
+{
+    "TagSet": [
+        {
+            "Key": "Project",
+            "Value": "sagemaker-canvas-ml"
+        },
+        {
+            "Key": "Owner",
+            "Value": "24110038"
+        }
+    ]
+}
+
+--- 6. S3 DATA OBJECTS ---
+> aws s3 ls s3://sagemaker-canvas-24110038-w2/data/ --region us-east-1
+2026-12-17 20:39:21          0 
+2026-12-17 20:43:50     194674 test.csv
+2026-12-17 20:43:51     190067 test_features.csv
+2026-12-17 20:43:52     776827 train.csv
+
