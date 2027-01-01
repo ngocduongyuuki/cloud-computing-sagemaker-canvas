@@ -66,9 +66,9 @@ flowchart LR
 | File | Mục đích |
 |---|---|
 | [week-01.md](week-01.md) | Báo cáo & worklog chung Tuần 1 (Ngọc + Vân) |
-| [week-02.md](week-02.md) | Báo cáo & worklog chung Tuần 2 (chờ điền) |
-| [week-03.md](week-03.md) | Báo cáo & worklog chung Tuần 3 (chờ điền) |
-| [week-04.md](week-04.md) | Báo cáo & worklog chung Tuần 4 (chờ điền) |
+| [week-02.md](week-02.md) | Báo cáo & worklog chung Tuần 2 (Ngọc + Vân) |
+| [week-03.md](week-03.md) | Báo cáo & worklog chung Tuần 3 (Ngọc + Vân) |
+| [week-04.md](week-04.md) | Báo cáo & worklog chung Tuần 4 (Ngọc + Vân) |
 | [docs/00-PROJECT_REQUIREMENTS.md](docs/00-PROJECT_REQUIREMENTS.md) | Yêu cầu đề bài và checklist nghiệm thu |
 | [docs/01-RUBRIC_SELF_CHECK.md](docs/01-RUBRIC_SELF_CHECK.md) | Tóm tắt rubric 100 điểm, gói nộp, vấn đáp, checklist trước khi nộp |
 | [docs/02-AWS_LAB_RULES.md](docs/02-AWS_LAB_RULES.md) | Giới hạn Learner Lab, chi phí, bảo mật, cleanup |
@@ -90,6 +90,10 @@ flowchart LR
 
 ## 4. Trạng thái
 
-Tuần 1 đã kiểm tra Default VPC (`us-east-1`), tạo SageMaker Domain `myDomain` và user profile bằng `LabRole` (`InService`) trên tài khoản thành viên `24110065`, mở được SageMaker Canvas, và đã xử lý log out (gặp lỗi 502 Bad Gateway, đã vào User profile xoá thủ công app Canvas và End Lab). Ở local đã thêm dataset `raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`, chạy `scripts/split_dataset.py` tách sẵn `train.csv`, `test.csv`, `test_features.csv` (seed `42`), và chạy kiểm thử pipeline `LOCAL DRY-RUN` (chưa chạy trên AWS). Trên AWS (`us-east-1`, tài khoản `24110038`) đã hoàn tất `W1-07`: tạo S3 bucket `sagemaker-canvas-24110038-w2` (đủ 4 cờ Block Public Access, SSE-S3 `AES256`, tag `Project`/`Owner`), upload 3 file CSV vào prefix `data/` ngày 17/12/2026, đồng thời đã kiểm tra hạ tầng qua AWS CLI (`evidence/Evidence_W2/02-w1-07-s3-cli-audit.txt`, `03-aws-infra-check.txt`), xác nhận có quyền CloudWatch Logs & Cost Explorer, tạo sẵn SageMaker Domain `myDomain-24110038` (`d-vvsnvltoxhkh`, `InService`) + User Profile `user-24110038` (`InService`), mở thử màn hình Home Canvas `default` và Log out sạch về trạng thái `Deleted` ([`03c-sagemaker-domain-inservice.png`](evidence/Evidence_W2/03c-sagemaker-domain-inservice.png), [`03d-canvas-home-opened.png`](evidence/Evidence_W2/03d-canvas-home-opened.png), [`03e-canvas-default-deleted.png`](evidence/Evidence_W2/03e-canvas-default-deleted.png) — không còn app chạy nền). Các bước `W2-01` → `W2-07` trên giao diện Canvas/Studio đang chờ thực hiện thủ công và quay video demo.
+Nhóm đã hoàn thành đầy đủ lộ trình 4 tuần trên AWS Academy Learner Lab (`us-east-1`) cho cả hai tài khoản thành viên (`24110038` — Ngọc và `24110065` — Vân):
+
+- **Tuần 1 & 2 (`week-01.md`, `week-02.md`):** Kiểm tra Default VPC (`us-east-1`), tạo S3 bucket bảo mật (Block Public Access, SSE-S3 `AES256`, tag `Project`/`Owner`), tách dữ liệu `WA_Fn-UseC_-Telco-Customer-Churn.csv` (`7.043` dòng, `seed = 42`), tạo SageMaker Domain (`Public internet access`, `LabRole`), chạy Canvas Quick build (`V1`) + Batch prediction (`1.409` dòng) và chạy Studio notebook `notebooks/custom_model_comparison.ipynb` (`LogisticRegression`, `XGBoost`, `RandomForest`).
+- **Tuần 3 (`week-03.md`):** Đối chiếu Canvas vs Studio notebook, phân tích Feature Importance, kiểm tra CloudWatch & Cost Explorer, kiểm chứng template CloudFormation `infra/s3-bucket.yaml` (`CREATE_COMPLETE` → `DELETE_COMPLETE`), lưu biểu đồ và ảnh minh chứng tại `evidence/Evidence_W3/`.
+- **Tuần 4 (`week-04.md`):** Hoàn tất Standard build (`V2`, `18m 16s`, `AUC-ROC = 0.8431` trên `1.409` dòng `test.csv`), tổng hợp ma trận kiểm thử `TC01–TC12` và báo cáo chi phí (`docs/notes/w4-test-matrix-and-cost.md`), hoàn thiện bản nháp báo cáo cuối (`docs/notes/w4-final-report-draft.md`), quay video demo (`W4-05`), và thực hiện cleanup cuối (`W4-03`, xoá S3 bucket & SageMaker Domain trên `24110065`, `End Lab`).
 
 Repo dùng dữ liệu công khai, không chứa credentials. Ảnh minh chứng từ Tuần 2 trở đi lưu nguyên bản không che/không cắt để thấy rõ Account ID, Region, ngày giờ theo rubric; xem [evidence/README.md](evidence/README.md) và [docs/02-AWS_LAB_RULES.md](docs/02-AWS_LAB_RULES.md).

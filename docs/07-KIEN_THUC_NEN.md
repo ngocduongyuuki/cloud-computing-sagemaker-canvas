@@ -7,9 +7,7 @@
 - **Tập train / test:** train để *học*, test để *chấm* trên dữ liệu mô hình chưa thấy. Nhóm tự tách `train.csv`/`test.csv` trước khi đưa vào Canvas để Canvas và notebook chấm trên cùng tập test.
 - **Rò rỉ dữ liệu (data leakage):** đặc trưng "biết trước đáp án" (ví dụ cột chỉ có sau khi sự kiện xảy ra) làm kết quả đẹp giả. Phải kiểm tra khi chọn cột.
 - **Mất cân bằng lớp:** nếu 95% là "ở lại", mô hình đoán toàn "ở lại" vẫn đúng 95%. Vì thế đừng chỉ nhìn accuracy.
-- **Dataset gợi ý (nhóm tự kiểm tra giấy phép, số dòng, nguồn trước khi chọn) [XÁC MINH]:**
-  - *Predict Students' Dropout and Academic Success* (UCI) — sát chủ đề sinh viên bỏ học, 3 nhóm (Dropout/Enrolled/Graduate).
-  - *Telco Customer Churn* — bài toán nhị phân, phổ biến, dễ so sánh.
+- **Dataset đã chọn (`Telco Customer Churn`):** bài toán nhị phân (`Churn`: `No` / `Yes`), `7.043` dòng × `21` cột.
 
 ## 2. Các chỉ số đánh giá
 
@@ -30,17 +28,17 @@ Chọn chỉ số chính cho báo cáo và giải thích vì sao (ví dụ bài 
 - **IAM `LabRole`:** vai trò có sẵn của Learner Lab; mọi dịch vụ dùng nó, `không tạo role mới`.
 - **SageMaker Domain:** "không gian làm việc" gom người dùng, cài đặt và các ứng dụng (Studio, Canvas). Cần một role thực thi (ở đây là LabRole) và cấu hình mạng.
 - **User profile:** một người dùng bên trong Domain; từ đó mở Canvas/Studio.
-- **SageMaker Canvas:** ứng dụng không cần code để import dữ liệu, huấn luyện, xem phân tích, dự đoán. Tính phí theo thời gian phiên đang mở → phải log out [XÁC MINH giá].
+- **SageMaker Canvas:** ứng dụng không cần code để import dữ liệu, huấn luyện, xem phân tích, dự đoán. Tính phí theo thời gian phiên đang mở → phải log out.
 - **SageMaker Studio:** môi trường phát triển có notebook (Jupyter) để viết model tự code.
 - **CloudWatch:** nơi xem log/metric/dashboard/alarm.
-- **Cost Explorer:** xem chi phí theo dịch vụ và theo tag (tag cần được kích hoạt làm cost allocation tag, có thể mất thời gian mới hiện [XÁC MINH]).
+- **Cost Explorer:** xem chi phí theo dịch vụ và theo tag (trên Learner Lab có giới hạn kích hoạt User-defined Cost Allocation Tags và dữ liệu có thể hiển thị `$0.00` lệch với bộ đếm VocLabs).
 
 ## 4. Quick build và Standard build
 
 | | Quick build | Standard build |
 |---|---|---|
 | Mục đích | Thử nhanh, xem hướng đi | Cố gắng đạt chất lượng tốt hơn |
-| Thời gian | Ngắn hơn | Lâu hơn nhiều (có thể hàng giờ) [XÁC MINH] |
+| Thời gian | Ngắn hơn (~9–10 phút thực tế) | Lâu hơn (`18m 16s` thực tế với `Telco Churn` trên Canvas) |
 | Cách làm | Ít thuật toán/ít thử nghiệm hơn | Thử nhiều thuật toán, tối ưu tham số |
 | Lưu ý Lab | Rẻ hơn | Lên lịch sớm; theo dõi ngân sách và thời lượng phiên Lab |
 

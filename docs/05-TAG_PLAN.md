@@ -12,4 +12,4 @@ Dùng để gắn tag thống nhất trên các tài nguyên AWS của đồ án
 ## Lưu ý khi triển khai
 
 - Tài nguyên hoặc dịch vụ con nào không hỗ trợ tag (hoặc không cho phép gắn tag trong Learner Lab) phải ghi lại rõ ràng trong worklog và báo cáo.
-- Việc kích hoạt tag `Project` và `Owner` làm cost allocation tag để lọc chi phí trong Cost Explorer cần kiểm tra thực tế trên Learner Lab (có thể mất thời gian mới hiển thị hoặc bị giới hạn quyền) [XÁC MINH].
+- Việc kích hoạt tag `Project` và `Owner` làm cost allocation tag để lọc chi phí trong Cost Explorer đã được kiểm tra thực tế trên Learner Lab (`24/12/2026` & `30/12/2026`): trang `Cost Allocation Tags` bị giới hạn quyền kích hoạt trên Learner Lab, nên theo dõi chi phí chính qua dịch vụ trong Cost Explorer và bộ đếm VocLabs.
