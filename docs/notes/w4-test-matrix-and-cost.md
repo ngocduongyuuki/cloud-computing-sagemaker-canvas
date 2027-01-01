@@ -31,7 +31,7 @@
 |---|---|---|---|
 | `18/12/2026` (sau phiên Tuần 2) | VocLabs (`24110065`) | **`$4.6` / `$50`** | Tạo S3, Domain `Public internet access`, Canvas Quick build (`540s`), Batch prediction (`1,409` dòng), Studio `ml.t3.medium`, khởi tạo Standard build (`13:48–13:54`). |
 | `24/12/2026 21:33` (`+07:00`) | VocLabs (`24110065`) | **`$18.3` / `$50`** | Phản ánh cập nhật trễ của hệ thống tính phí AWS Academy sau các phiên Tuần 2 (bao gồm phiên Canvas/Standard build trước khi End Lab). |
-| `01/01/2027 01:27` (`+07:00`) | VocLabs (`24110065`) | **`$20.9` / `$50`** | Cộng dồn sau phiên kiểm tra Tuần 3 ngày `24/12` (`21:26–21:41`, kiểm tra Console + deploy/xoá stack CloudFormation). Còn lại **`$29.1` (`58.2%` ngân sách)**. |
+| `01/01/2027 13:26` (`+07:00`) | VocLabs (`24110065`) | **`$21.3` / `$50`** | Cộng dồn sau các phiên kiểm tra Tuần 4 (`01:27–01:31` & `13:03–13:28`). Còn lại **`$28.7` (`57.4%` ngân sách)**. |
 | `24/12/2026 21:45` (`+07:00`) | AWS Cost Explorer (`01/12–31/12/2026`) | **`$0.00`** | Cost Explorer trong tài khoản liên kết Learner Lab hiển thị `$0.00` và không mở được `Cost Allocation Tags` (`#/tags`) để kích hoạt tag `Project`/`Owner`. |
 
 ### 2.2. Phân tích nguyên nhân & biện pháp tối ưu chi phí

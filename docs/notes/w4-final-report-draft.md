@@ -81,7 +81,7 @@ Chi tiết bảng 8 dịch vụ (Amazon S3, IAM `LabRole`, VPC mặc định, Sa
 
 ## 6. Chi phí & Dọn dẹp (`W4-02`, `W4-03`)
 
-- **Tổng chi phí ghi nhận trên VocLabs (`24110065`):** **`$20.9` / `$50`** tại thời điểm `01/01/2027 01:27 (+07:00)` (còn lại `$29.1`).
+- **Tổng chi phí ghi nhận trên VocLabs (`24110065`):** **`$21.3` / `$50`** tại thời điểm `01/01/2027 13:26 (+07:00)` (còn lại `$28.7`).
 - **Đối chiếu Cost Explorer:** Cost Explorer tháng `12/2026` hiển thị `$0.00` và không cho phép kích hoạt `Cost Allocation Tags`; do đó VocLabs là kênh theo dõi ngân sách chính xác nhất trong Learner Lab.
 - **Dọn dẹp:** Sau mỗi phiên đều Log out Canvas (`No apps`), dừng JupyterLab space (`Stopped`), xoá stack thử nghiệm CloudFormation (`DELETE_COMPLETE`). Domain `myDomain` và S3 bucket `sagemaker-canvas-telco-24110065` được dọn sạch hoàn toàn sau khi hoàn tất quay video demo (`W4-05`).
 
