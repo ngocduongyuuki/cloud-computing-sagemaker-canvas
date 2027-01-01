@@ -25,3 +25,14 @@ Tất cả ảnh chụp và log của **Dương Thị Như Ngọc (`24110038`, A
 | [`11-ngoc-w4-end-lab.png`](11-ngoc-w4-end-lab.png) | `2026-12-30 21:12:31` | `180.148 B` | Tab Learner Lab sau khi bấm **`End Lab`** (không bấm `Reset`): `AWS` đỏ, timer `00:00`, `Used $6.4 of $50`. |
 
 *(Ghi chú: ảnh gốc chưa xóa `02b-ngoc-w4-standard-failed.png` do lỗi hiển thị frontend tạm lúc `20:40` đã được loại bỏ sau khi xác minh backend `Canvas1798637191074` hoàn tất `Completed`.)*
+
+## Danh mục minh chứng — Nguyễn Thị Thuý Vân (`24110065`, Account ID `6828-6484-8789`) & Video demo chung
+
+| File | Thời gian (GMT+7) | Dung lượng | Nội dung xác thực |
+|---|---|---:|---|
+| [`12-van-w4-02-voclabs-budget.png`](12-van-w4-02-voclabs-budget.png) | `2027-01-01` | `83.641 B` | Bộ đếm ngân sách VocLabs tài khoản `6828-6484-8789` (phiên kiểm tra Tuần 4: `Used $20.9` → `$21.3 of $50`). |
+| [`13-van-w4-02-cost-explorer-final.png`](13-van-w4-02-cost-explorer-final.png) | `2027-01-01` | `136.657 B` | AWS Cost Explorer tài khoản `6828-6484-8789` kỳ `01/12/2026–01/01/2027` (hiển thị `$0.00` do giới hạn đồng bộ Learner Lab). |
+| [`14-van-w4-03-sagemaker-no-apps.png`](14-van-w4-03-sagemaker-no-apps.png) | `2027-01-01` | `143.067 B` | Trang User profile `default-1796884646362` (`myDomain`) xác nhận `No apps` trước khi dọn cuối. |
+| [`15-van-w4-03-s3-bucket-deleted.png`](15-van-w4-03-s3-bucket-deleted.png) | `2027-01-01` | `193.567 B` | Xác nhận đã Empty & xoá sạch S3 bucket `sagemaker-canvas-telco-24110065` (`us-east-1`). |
+| [`16-van-w4-03-domain-deleting.png`](16-van-w4-03-domain-deleting.png) | `2027-01-01` | `163.946 B` | Xác nhận đã xoá space, user profile và gửi lệnh xoá Domain `myDomain` (`d-earow2pwojtj`, `Status: Deleting`, `HomeEfsFileSystem=Delete`). |
+| [`demo_aws_full_vi.mp4`](demo_aws_full_vi.mp4) | `2027-01-01` | `11.247.587 B` (`10.73 MB`) | Video demo thực tế (`07:31`, `1920×1200`, `25 fps`, H.264) quay trên AWS Console & SageMaker Canvas tài khoản `9205-7028-6709` (`us-east-1`), đã che thanh tab Chrome/taskbar Windows và kèm 29 dòng Vietsub. |

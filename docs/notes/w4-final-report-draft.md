@@ -33,7 +33,7 @@ flowchart LR
   ST --> CMP
   CFN["CloudFormation (infra/s3-bucket.yaml)<br/>Kiểm chứng CREATE_COMPLETE -> DELETE_COMPLETE"] -.-> S3
   CW["CloudWatch / Observability<br/>(Ghi nhận giới hạn 403 trên Learner Lab)"] -.-> CV
-  CE["VocLabs Budget ($20.9/$50)<br/>& Cost Explorer ($0.00)"] -.-> CMP
+  CE["VocLabs Budget ($21.3/$50)<br/>& Cost Explorer ($0.00)"] -.-> CMP
 ```
 
 ### 2.2. Lý do chọn dịch vụ và giới hạn Learner Lab
@@ -71,7 +71,7 @@ Chi tiết bảng 8 dịch vụ (Amazon S3, IAM `LabRole`, VPC mặc định, Sa
 
 ## 5. Kiểm thử, Giám sát & Phân tích kết quả (`W3-01`, `W3-02`, `W3-04`, `W4-01`)
 
-- **Kiểm thử TC01–TC12:** Đạt `10/12` PASS hoàn toàn, `1` PARTIAL do giới hạn thời gian phiên Lab 4 giờ (`TC05` Standard build), `1` IN PROGRESS chờ sau video demo (`TC12` Cleanup cuối cùng). Chi tiết tại [`w4-test-matrix-and-cost.md`](w4-test-matrix-and-cost.md).
+- **Kiểm thử TC01–TC12:** Đạt `11/12` PASS hoàn toàn (bao gồm `TC12` Cleanup cuối cùng đã hoàn tất trên tài khoản `24110065`), `1` PARTIAL do giới hạn thời gian phiên Lab 4 giờ (`TC05` Standard build trên `24110065`; đã chạy hoàn tất `1.096,1 s` trên `24110038`). Chi tiết tại [`w4-test-matrix-and-cost.md`](w4-test-matrix-and-cost.md).
 - **Giám sát CloudWatch (`W3-04`):** Training job Quick build do Canvas tạo mặc định tắt `SageMaker metrics time series` / detailed observability; khi mở `Log Groups` trên CloudWatch Console trong Learner Lab gặp lỗi `403` (giới hạn quyền truy cập tài nguyên giám sát).
 - **So sánh & Đặc trưng quan trọng (`W3-01`, `W3-02`):**
   - Top 4 đặc trưng ảnh hưởng mạnh nhất theo Canvas: `Contract` (`26.861%`), `tenure` (`14.145%`), `InternetService` (`8.84%`), `PaymentMethod` (`7.2%`), tương đồng với các hệ số `|coef_|` lớn nhất trong `LogisticRegression`.

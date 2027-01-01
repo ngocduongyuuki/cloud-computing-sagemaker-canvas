@@ -80,11 +80,13 @@ flowchart LR
 | [docs/08-WORKLOG_TEMPLATE.md](docs/08-WORKLOG_TEMPLATE.md) | Mẫu worklog hằng tuần (theo Phụ lục A của GVHD) |
 | [docs/09-BAO_CAO_TUAN_TEMPLATE.md](docs/09-BAO_CAO_TUAN_TEMPLATE.md) | Mẫu nội dung báo cáo tuần nộp trên hệ thống |
 | [docs/10-AI_USAGE_DECLARATION.md](docs/10-AI_USAGE_DECLARATION.md) | Khai báo dùng AI (theo Phụ lục B của GVHD) |
+| [docs/BAO_CAO_CUOI_KY_HCMUTE.pdf](docs/BAO_CAO_CUOI_KY_HCMUTE.pdf) | Báo cáo cuối kỳ chính thức chuẩn form HCM-UTE (23 trang) |
+| [evidence/Evidence_W4/demo_aws_full_vi.mp4](evidence/Evidence_W4/demo_aws_full_vi.mp4) | Video demo thực tế trên AWS Console & SageMaker Canvas (`07:31`, `10.73 MB`) |
 | [docs/notes/sagemaker-canvas-notes.md](docs/notes/sagemaker-canvas-notes.md) | Ghi chú đối chiếu tài liệu AWS về SageMaker Canvas |
 | [docs/diagrams/architecture-v1.drawio](docs/diagrams/architecture-v1.drawio) | Sơ đồ kiến trúc v1 (file nguồn draw.io) |
 | [docs/diagrams/architecture-v1.png](docs/diagrams/architecture-v1.png) | Ảnh sơ đồ kiến trúc v1 (cần xuất lại từ `.drawio` cho khớp bản mới) |
 | [notebooks/custom_model_comparison.ipynb](notebooks/custom_model_comparison.ipynb) | Notebook mô hình tự viết trong SageMaker Studio để so sánh với Canvas |
-| [evidence/README.md](evidence/README.md) | Quy tắc lưu ảnh minh chứng công khai đã che thông tin nhạy cảm |
+| [evidence/README.md](evidence/README.md) | Quy ước lưu ảnh minh chứng (từ Tuần 2 lưu nguyên bản theo rubric) |
 | [scripts/README.md](scripts/README.md) | Hướng dẫn chạy script tách tập train/test |
 | [infra/README.md](infra/README.md) | Hướng dẫn template CloudFormation tạo S3 bucket |
 
