@@ -88,6 +88,7 @@ Biểu đồ đối chiếu đầy đủ: [`evidence/Evidence_W4/07b-ngoc-w4-mod
 | Thành viên | Công cụ | Phiên bản/model | Dùng cho việc gì (Task ID) | Prompt đã dùng | Bạn tự kiểm tra, sửa, hiểu thế nào |
 |---|---|---|---|---|---|
 | Dương Thị Như Ngọc (`24110038`) | Gemini | `Gemini (web)` | W4-01, W4-02, W4-03, W4-07 (30/12): Rà soát nhận xét GVHD sau Tuần 3, lập checklist thực thi Standard build & tách giờ Lab/local, kiểm tra phân tích kết quả `1.409` dòng và hướng dẫn câu lệnh Git/commit an toàn | Lên checklist xử lý 3 góp ý GVHD (Standard build, review chéo 2 chiều, tách giờ), gợi ý khung phân tích đánh đổi AUC/F1/thời gian train và quy trình End Lab/Git | Tự xác minh toàn bộ số liệu trực tiếp trên AWS Console/CLI (`920570286709`), ảnh gốc (`00` → `11`), tự chạy kiểm tra `0` secret/conflict/link gãy và tự duyệt `git commit`/`git push` |
+| Nguyễn Thị Thuý Vân (`24110065`) | Gemini | `Gemini (web)` | W4-07 (01/01/2027): Hỗ trợ lệnh `git clone`, viết prompt kiểm tra toàn bộ cấu trúc repo, dọn dẹp đồng bộ tài liệu và hoàn thiện nội dung khai báo AI Tuần 4 | Hỏi lệnh `git clone` mã nguồn, viết prompt kiểm tra cấu trúc thư mục repo (tìm file dư thừa, thiếu nội dung/placeholder, link hỏng), prompt dọn dẹp đồng bộ tài liệu (`README.md`, `07-KIEN_THUC_NEN.md`, `05-TAG_PLAN.md`, `01-RUBRIC_SELF_CHECK.md`, xoá `.gitkeep`) và chỉnh sửa mục khai báo AI Tuần 4 | Tự chạy kiểm tra trên máy, duyệt các thay đổi và đẩy lên `origin/main` (commit `1f155d7`), tự rà soát nội dung khai báo AI trước khi nộp và giữ nguyên `docs/10-AI_USAGE_DECLARATION.md` để tự điền tay |
 
 ---
 
