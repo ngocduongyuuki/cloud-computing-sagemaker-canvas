@@ -89,8 +89,6 @@ Biểu đồ đối chiếu đầy đủ: [`evidence/Evidence_W4/07b-ngoc-w4-mod
 |---|---|---|---|---|---|
 | Dương Thị Như Ngọc (`24110038`) | Gemini | `Gemini (web)` | W4-01, W4-02, W4-03, W4-07 (30/12): Rà soát nhận xét GVHD sau Tuần 3, lập checklist thực thi Standard build & tách giờ Lab/local, kiểm tra phân tích kết quả `1.409` dòng và hướng dẫn câu lệnh Git/commit an toàn | Lên checklist xử lý 3 góp ý GVHD (Standard build, review chéo 2 chiều, tách giờ), gợi ý khung phân tích đánh đổi AUC/F1/thời gian train và quy trình End Lab/Git | Tự xác minh toàn bộ số liệu trực tiếp trên AWS Console/CLI (`920570286709`), ảnh gốc (`00` → `11`), tự chạy kiểm tra `0` secret/conflict/link gãy và tự duyệt `git commit`/`git push` |
 
-*(Ghi chú: Trong Tuần 4, Nguyễn Thị Thuý Vân (`24110065`) chỉ sử dụng công cụ thuộc diện được GVHD miễn khai báo, không phát sinh khai báo công cụ AI web riêng.)*
-
 ---
 
 ## Phiên AWS trong tuần
